@@ -28,11 +28,12 @@ Os recursos utilizam HTTPS, JSON UTF-8, autenticação por Token e versionamento
 - [Projeto da API](PROJETO.pdf) — escopo, arquitetura, segurança e endpoints da versão 1.
 - [Arquitetura](ARQUITETURA.pdf) — arquitetura lógica, tecnologias, domínios e observabilidade.
 - [Roadmap](ROADMAP.pdf) — descrição da versão 1 e evolução prevista nas versões posteriores.
+- [Especificação](ESPECIFICACAO.pdf) — especificação detalhada dos dados e parâmetros dos endpoints.
 - [OpenAPI](openapi.yaml) — especificação técnica dos serviços REST.
 
 ## Exemplos e artefatos
 
-- [Exemplos JSON](JSON_README.pdf) — respostas de exemplo dos principais endpoints.
+- [Exemplos JSON](ESPECIFICACAO.pdf) — respostas e atributos detalhados dos principais endpoints.
 - [Exemplos WSDL](WSDL_README.pdf) — documentação e exemplos derivados dos contratos SOAP disponíveis no projeto.
 - [SigctService.wsdl](wsdl/SigctService.wsdl) — contrato WSDL de referência.
 - [Documentação em PDF](README.pdf) — versões em PDF dos documentos Markdown.
@@ -44,6 +45,7 @@ ARQUITETURA.md
 VISAO.md
 PROJETO.md
 ROADMAP.md
+ESPECIFICACAO.md
 openapi.yaml
 docs/
 json/

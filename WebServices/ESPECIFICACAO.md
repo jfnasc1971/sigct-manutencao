@@ -43,7 +43,7 @@ Entrega os dados básicos das equipes a partir do contrato informado e, opcional
 | `data_fim` | Data efetiva de conclusão do registro, no formato `DD-MM-YYYY`; pode ser `null` |
 | `vigencias` | Lista de períodos e perfis associados à equipe, incluindo matrícula, nome, datas, exclusão e turnover |
 
-Exemplo com três equipes: [exemplo_equipes.json](exemplo_equipes.json)
+Exemplo com três equipes: [exemplo_equipes.json](json/exemplo_equipes.json)
 
 ## Endpoint 2: Indicadores
 
@@ -231,7 +231,7 @@ A resposta agrupa as contagens por grupo e equipe:
 | `de_situacao_solicitacao` | `varchar` | Situação atual da solicitação |
 | `nu_tamanho_servico` | `decimal` | Tamanho do serviço em pontos de função |
 
-Exemplo: [exemplo_equipe_contagens.json](exemplo_equipe_contagens.json)
+Exemplo: [exemplo_equipe_contagens.json](json/exemplo_equipe_contagens.json)
 
 ## Endpoint 4: Notas por Código
 
@@ -265,7 +265,7 @@ Ao menos um dos dois parâmetros deve ser informado:
 | `data_modificacao` | `timestamp` | Data da última modificação no formato `DD-MM-YYYY HH:mm:ss,SSS` |
 | `resultado_da_consulta` | `integer` | Código do resultado: `0` para sucesso ou `1` para erro |
 
-Exemplo: [exemplo_notas_codigo.json](exemplo_notas_codigo.json)
+Exemplo: [exemplo_notas_codigo.json](json/exemplo_notas_codigo.json)
 
 ## Endpoint 5: Prévia de Retenção
 
@@ -301,17 +301,17 @@ A resposta agrupa as equipes por grupo:
 | `sprints_pendentes` | `decimal` | Quantidade de sprints pendentes; pode ser `null` |
 | `resultado_da_consulta` | `integer` | Código do resultado: `0` para sucesso ou `1` para erro |
 
-Exemplo: [exemplo_previa_retencao.json](exemplo_previa_retencao.json)
+Exemplo: [exemplo_previa_retencao.json](json/exemplo_previa_retencao.json)
 
 ## Exemplos de resposta JSON
 
 Os exemplos completos estão armazenados em arquivos JSON separados:
 
-- [Exemplo do endpoint /api/v1/equipes](exemplo_equipes.json)
-- [Exemplo unificado de indicadores](exemplo_equipe_indicadores.json)
-- [Exemplo do endpoint /api/v1/contagens](exemplo_equipe_contagens.json)
-- [Exemplo do endpoint /api/v1/notas_codigo](exemplo_notas_codigo.json)
-- [Exemplo do endpoint /api/v1/previa_retencao](exemplo_previa_retencao.json)
+- [Exemplo do endpoint /api/v1/equipes](json/exemplo_equipes.json)
+- [Exemplo unificado de indicadores](json/exemplo_equipe_indicadores.json)
+- [Exemplo do endpoint /api/v1/contagens](json/exemplo_equipe_contagens.json)
+- [Exemplo do endpoint /api/v1/notas_codigo](json/exemplo_notas_codigo.json)
+- [Exemplo do endpoint /api/v1/previa_retencao](json/exemplo_previa_retencao.json)
 
 O arquivo completo reúne uma equipe de Desenvolvimento e uma equipe de Suporte. A equipe de Desenvolvimento contém os indicadores IE, IP, IQ, IT e FNS; a equipe de Suporte contém IE, IT e FNS, todos associados à competência de agosto de 2025.
 

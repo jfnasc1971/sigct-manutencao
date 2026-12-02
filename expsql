@@ -2,7 +2,7 @@
 pwd="$(pwd)"
 HOST="$(hostname)"
 
-if [ "$HOST" == "DF7390NX1302" ];then
+if [ "$HOST" == "DF5088NX3159" ];then
   source /c/caixa/manutencao/setenv
 else
   source /projetos/caixa/sigct/manutencao/setenv

@@ -3,8 +3,8 @@ IFS=$'\n'
 
 git pull
 
-if [ ! -f 'Readme.md' ];then
-  echo "Arquivo Readme.md nao encontado."
+if [ ! -f 'README.md' ];then
+  echo "Arquivo README.md nao encontado."
   exit
 fi
 
@@ -16,10 +16,10 @@ if [ -n "$(git ls-files --others --exclude-standard)" ];then
     git add $f
   done
 
-  git commit -a -m "$(cat ../Readme.md|head -n 1)"
+  git commit -a -m "$(cat ../README.md|head -n 1)"
   git push
 fi
 
-git commit -a -m "$(cat Readme.md|head -n 1)"
+git commit -a -m "$(cat README.md|head -n 1)"
 git push
 

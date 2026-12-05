@@ -9,9 +9,15 @@ if [ ! -f 'Readme.md' ];then
 fi
 
 if [ -n "$(git ls-files --others --exclude-standard)" ];then
+
+  git pull
+
   for f in $(git ls-files --others --exclude-standard);do
     git add $f
   done
+
+  git commit -a -m "$(cat ../Readme.md|head -n 1)"
+  git push
 fi
 
 git commit -a -m "$(cat Readme.md|head -n 1)"

@@ -12,16 +12,17 @@ Navegador
 → RichFaces/JSF
 → JBoss EAP 6.4
 → EJB/JPA
+→ JDK 1.8
 → PostgreSQL 9.1
 
 ## Arquitetura Alvo
 
-Angular
+Angular 21
 → REST API
-→ Quarkus
+→ Quarkus 3.4.3.Final
 → Hibernate/JPA
+→ JDK 21 LTS
 → PostgreSQL 16
-→ Functions GCT
 
 ## Benefícios
 

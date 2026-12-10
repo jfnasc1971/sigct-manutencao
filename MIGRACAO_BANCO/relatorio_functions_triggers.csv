@@ -1,0 +1,75 @@
+﻿function;descricao_erro;hint
+buscavalorfaixa(quantidade numeric, tipo_faixa numeric);"column ""qt_dia_atraso"" does not exist";
+calcular_md5(p_texto text, p_ic_converter_para_minuscula boolean);function gct.normalizar_texto(text, boolean) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn004_atualiza_fatores_termo();"relation ""gct.demandas_migradas"" does not exist";
+gctfn007_captura_amostra_indicador(p_dt_inicio_fatura date, p_dt_fim_fatura date);operator does not exist: character varying = numeric;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn008_iae(p_nu_contrato numeric, p_nu_tipo_grupo numeric, p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn009_ite(p_nu_contrato numeric, p_nu_tipo_grupo numeric, p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn010_iee(p_nu_contrato numeric, p_nu_tipo_grupo numeric, p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);"column ""nu_tipo_agrupador_indicador"" does not exist";
+gctfn011_ipp(p_nu_contrato numeric, p_nu_tipo_grupo numeric, p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn012_iqp(p_nu_contrato numeric, p_nu_tipo_grupo numeric, p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn017_iaev2(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn018_itev2(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn019_ieev2(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);"column ""nu_tipo_agrupador_indicador"" does not exist";
+gctfn020_ippv2(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn021_iqpv2(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn025_fra(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn026_fra_contrato(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character, p_nu_contrato numeric);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn031_calcular_indicador_sistema(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_previa character);column ti.nu_tipo_faixa_fns does not exist;
+gctfn036_calcular_indicador(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_nu_contrato numeric, p_ic_previa character);column ti.nu_tipo_faixa_fns does not exist;
+gctfn039_iae_1(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_nu_tipo_grupo numeric, p_nu_contrato numeric, p_tipo_indicador numeric, p_funcao_agrupador numeric);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn040_iae_2(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_nu_tipo_grupo numeric, p_nu_contrato numeric, p_tipo_indicador numeric, p_funcao_agrupador numeric);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn043_ite_1(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_nu_tipo_grupo numeric, p_nu_contrato numeric, p_tipo_indicador numeric, p_funcao_agrupador numeric);function gct.gctfn057_calcula_pendencia(character varying) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn050_ipp_2(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_nu_tipo_grupo numeric, p_nu_contrato numeric, p_tipo_indicador numeric, p_funcao_agrupador numeric);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn051_iqp_1(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_nu_tipo_grupo numeric, p_nu_contrato numeric, p_tipo_indicador numeric, p_funcao_agrupador numeric);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn052_iqp_2(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_nu_tipo_grupo numeric, p_nu_contrato numeric, p_tipo_indicador numeric, p_funcao_agrupador numeric);operator does not exist: numeric = character varying;No operator matches the given name and argument types. You might need to add explicit type casts.
+gctfn055_fra_1(p_dt_inicio_fatura date, p_dt_fim_fatura date, p_nu_tipo_grupo numeric, p_nu_contrato numeric, p_tipo_indicador numeric, p_funcao_agrupador numeric);function gct.gctfn057_calcula_pendencia(character varying) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn068_config_permissao_contratacao(p_nu_contrato numeric, p_nu_acao_perfil numeric, p_nu_tipo_solicitacao numeric, p_nu_situacao_solicitacao numeric, p_ic_permite_acao character);INSERT has more expressions than target columns;
+gctfn069_cntrle_stco_ordem_servico(p_nu_contrato numeric, p_nu_acao_perfil numeric, p_nu_tipo_solicitacao numeric, p_nu_stco_ordem_servico numeric, p_nu_stco_ordem_servico_retorno numeric, p_nu_situacao_solicitacao numeric, p_ic_permite_acao character);INSERT has more expressions than target columns;
+gctfn070_cntrle_stco_entrega(p_nu_contrato numeric, p_nu_acao_perfil numeric, p_nu_tipo_solicitacao numeric, p_nu_stco_ordem_servico numeric, p_nu_stco_ordem_servico_retorno numeric, p_nu_situacao_solicitacao numeric, p_ic_permite_acao character);INSERT has more expressions than target columns;
+gctfn086_calc_vr_participacao_equipe_empenho(p_nu_empenho numeric, p_nu_fatura numeric, p_nu_contrato numeric);"relation ""gct.gcttb710_participacao_solicitacao_empenho"" does not exist";
+gctfn104_calc_tamanho_total_equipe(p_nu_fatura numeric, p_nu_equipe numeric);"relation ""gct.gctvw047_equipe_ciclos_trabalho_empenho"" does not exist";
+gctfn111_processar_indicadores(p_dt_referencia date, p_nu_matricula numeric, p_nu_contrato numeric, p_nu_equipe numeric);"record ""equipe"" is not assigned yet";
+gctfn129_consolidar_dstrbco_custos(p_de_fatura character varying, p_nu_mtrca_responsavel numeric, p_nu_contrato numeric);function gct.gctfn129_consolidar_dstrbco_custos(date, numeric, numeric) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn130_consolidar_dstrbco_custos_demanda(p_dt_referencia date, p_nu_contrato numeric, p_nu_mtrca_responsavel numeric);"column ""nu_fatura"" does not exist";"Perhaps you meant to reference the column ""gcttb600_dstrbco_custo.de_fatura""."
+gctfn201_ordem_pagamento();function gct.gctfn200_gerar_ordem_pagamento(numeric) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn202_ordem_pagamento();function gct.gctfn200_gerar_ordem_pagamento(numeric) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn406_calcular_indicador_retroativo(p_nu_equipe numeric, p_dt_inicio_atendimento date);"column ""p_dt_inicio_periodo_consulta"" does not exist";
+gctfn436_pesquisa_descr_acao_equipe(p_nu_equipe numeric, p_nu_acao numeric);syntax error at end of input;
+gctfn900_cadastrar_slcto(p_co_solicitacao text);"column ""ic_tipo_contratacao"" does not exist";
+gctfn900_corrigir_vigencias_equipe(p_nu_solicitacao numeric, p_co_equipe character varying);INSERT has more expressions than target columns;
+gctfn900_excluir_equipes();"relation ""gcttb099_resultado_avlco_eqpe"" does not exist";
+gctfn900_restore_deps(p_co_rtc text);"relation ""gct.gcttb910_deps_saved_ddl"" does not exist";
+gctfn900_retornar_vigencias_equipe(p_co_equipe character varying);"relation ""gct.gcttb902_vigencia_membros_backup"" does not exist";
+gctfn900_rtc19241155();"column ""no_item_portifolio"" of relation ""gcttb005_solicitacao"" does not exist";
+gctfn900_rtc19576640();function gct.gctfn805_mover_termo(integer, unknown, unknown) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn900_rtc20247224();function gct.gctfn805_mover_termo(integer, unknown, unknown) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn900_rtc20698309_cadastrar_slcto(p_co_solicitacao text);"column ""ic_tipo_contratacao"" does not exist";
+gctfn900_rtc20698309_vincular_slcto(p_co_equipe text, p_co_solicitacao text);column s.ic_tipo_contratacao does not exist;
+gctfn900_rtc20698309_vincular_slcto(p_co_equipe_origem text, p_co_equipe text, p_co_solicitacao text);column s.ic_tipo_contratacao does not exist;
+gctfn900_rtc21695172_1();function gct.gctfn080_gerar_empenho(integer, integer, integer) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn900_rtc21731921_1();function gct.gctfn080_gerar_empenho(integer, integer, integer) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn900_rtc21860051();"column ""v_file_name"" does not exist";
+gctfn900_rtc21860051_retornar();"column ""v_file_name"" does not exist";
+gctfn900_rtc22586476();INSERT has more expressions than target columns;
+gctfn900_rtc23356693_retornar();"column ""nu_equipe_epzdo"" of relation ""gcttb251_vgnca_mbro_eqpe_epzdo"" does not exist";
+gctfn900_rtc23671403_3();function gct.gctfn140_agendar_calculo_indicador(numeric, integer, date, integer, integer) does not exist;No function matches the given name and argument types. You might need to add explicit type casts.
+gctfn900_rtc23904004();INSERT has more expressions than target columns;
+gctfn900_rtc24422638_1();INSERT has more expressions than target columns;
+gctfn900_save_drop_deps(p_co_rtc text, p_table_name text, p_column_name text);"relation ""gct.gcttb910_deps_saved_ddl"" does not exist";
+gctfn900_stry00111169_retornar_2();"column ""v_nu_solicitacao"" does not exist";
+gctfn900_stry00121262_retornar_2();"table name ""s"" specified more than once";
+gctfn900_vincular_slcto(p_co_equipe text, p_co_solicitacao text, p_de_justificativa text);column s.ic_tipo_contratacao does not exist;
+gctfn901_excluir_equipe(p_co_equipe text);"relation ""gcttb099_resultado_avlco_eqpe"" does not exist";
+gctfn001_alter_web_service (gct.gcttb022_solicitacao_demanda);"record ""old"" has no field ""nu_entrega""";
+gctfn001_alter_web_service (gct.gcttb023_ordem_servico);"record ""old"" has no field ""nu_entrega""";
+gctfn001_alter_web_service (gct.gcttb026_entrega);"record ""old"" has no field ""nu_demanda""";
+gctfn001_alter_web_service (gct.gcttb027_movimento_entrega);"record ""old"" has no field ""nu_demanda""";
+gctfn001_alter_web_service (gct.gcttb046_contrato_demanda);"record ""old"" has no field ""nu_entrega""";
+gctfn001_alter_web_service (gct.gcttb048_avaliacao_entrega);"record ""old"" has no field ""nu_demanda""";
+gctfn001_alter_web_service (gct.gcttb051_quantidade_ordem_serv);"record ""old"" has no field ""nu_entrega""";
+gctfn001_alter_web_service (gct.gcttb058_pendencia_entrega);"record ""old"" has no field ""nu_demanda""";
+gctfn001_alter_web_service (gct.gcttb066_avaliacao_os);"record ""old"" has no field ""nu_demanda""";
+gctfn001_alter_web_service (gct.gcttb067_solicita_altera_preco);"record ""old"" has no field ""nu_demanda""";
+gctfn424_gravar_hstro_equipe_epzdo (gct.gcttb250_equipe_epzdo);"invalid input syntax for type numeric: """"";
+gctfn425_gravar_hstro_ausencia_equipe_epzdo (gct.gcttb259_ausencia_extra_epzdo);column me.nu_equipe_epzdo does not exist;

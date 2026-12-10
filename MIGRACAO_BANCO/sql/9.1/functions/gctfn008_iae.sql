@@ -1,0 +1,86 @@
+-- Function: gct.gctfn008_iae(p_nu_contrato numeric, p_nu_tipo_grupo numeric, p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character)
+-- ERROR: operator does not exist: numeric = character varying
+-- HINT: No operator matches the given name and argument types. You might need to add explicit type casts.
+
+CREATE OR REPLACE FUNCTION gct.gctfn008_iae(p_nu_contrato numeric, p_nu_tipo_grupo numeric, p_dt_inicio_fatura date, p_dt_fim_fatura date, p_ic_registrar_valor character)
+ RETURNS refcursor
+ LANGUAGE plpgsql
+AS $function$
+	declare
+		indicador numeric;
+		tr numeric;
+		trr numeric;
+		retorno REFCURSOR;
+		_vr_fator_faixa numeric;
+		de_processamento character varying(500);
+		ic_ja_aplicado character;
+		_nu_tipo_tipo_indicador numeric;
+		begin
+				if(p_nu_tipo_grupo = 1) then
+					_nu_tipo_tipo_indicador = 1;
+				else
+					_nu_tipo_tipo_indicador = 6;
+				end if;	
+				
+				RAISE NOTICE 'RECUPERANDO IAE GRUPO % Contrato:(%) Data Inicio(%) Data Fim(%)',p_nu_tipo_grupo,p_nu_contrato,p_dt_inicio_fatura,p_dt_fim_fatura;
+				/** Contador de Aceitas iae G1**/
+				select count(t.*) into tr from gct.gcttb119_amostra_entrega_indicador a
+				inner join gct.gcttb124_amostra_termo_indicador t on (t.nu_entrega = a.nu_entrega)
+				inner join gct.gcttb102_fatura f on (f.nu_fatura = t.nu_fatura_gerada)
+				inner join gct.gcttb023_ordem_servico os on (os.nu_ordem_servico = t.nu_ordem_servico) 
+				inner join gct.gcttb055_servico_contrato s on (s.nu_tipo_servico = os.nu_tipo_servico and s.nu_contrato = os.nu_contrato)
+				inner join gct.gcttb102_fatura fam on  (fam.nu_fatura = a.nu_fatura_impactada)
+				where t.nu_tipo_termo = 1 
+				and t.nu_situacao_termo = 1
+				and os.nu_contrato = p_nu_contrato
+				and s.nu_tipo_grupo = p_nu_tipo_grupo
+				and (f.dt_inicio_fatura >= p_dt_inicio_fatura and f.dt_final_fatura <= p_dt_fim_fatura)
+				and (fam.dt_inicio_fatura >= p_dt_inicio_fatura and fam.dt_final_fatura <= p_dt_fim_fatura);
+				
+
+				/** Contador de Rejeitadas iae G1**/
+				select count(t.*) into trr from gct.gcttb119_amostra_entrega_indicador a
+				inner join gct.gcttb124_amostra_termo_indicador t on (t.nu_entrega = a.nu_entrega)
+				inner join gct.gcttb102_fatura f on (f.nu_fatura = t.nu_fatura_gerada)
+				inner join gct.gcttb023_ordem_servico os on (os.nu_ordem_servico = t.nu_ordem_servico) 
+				inner join gct.gcttb055_servico_contrato s on (s.nu_tipo_servico = os.nu_tipo_servico and s.nu_contrato = os.nu_contrato)
+				inner join gct.gcttb102_fatura fam on  (fam.nu_fatura = a.nu_fatura_impactada)
+				where t.nu_tipo_termo = 4 
+				and t.nu_situacao_termo = 1
+				and os.nu_contrato = p_nu_contrato
+				and s.nu_tipo_grupo = p_nu_tipo_grupo
+				and (f.dt_inicio_fatura >= p_dt_inicio_fatura and f.dt_final_fatura <= p_dt_fim_fatura)
+				and (fam.dt_inicio_fatura >= p_dt_inicio_fatura and fam.dt_final_fatura <= p_dt_fim_fatura);
+			
+			if(tr+trr <= 0 ) then
+			  indicador=1;
+			else
+			   indicador = tr / (tr + trr);
+			end if;
+
+			
+			select vr_fator_faixa into _vr_fator_faixa from gct.gcttb112_tipo_indicador i
+			inner join gct.gcttb057_valor_faixa vf on (i.nu_tipo_faixa_fns = vf.nu_tipo_faixa)
+			where nu_tipo_indicador = _nu_tipo_tipo_indicador 
+			and (indicador >= qt_inicio_faixa and indicador <= qt_final_faixa);
+
+			select 'Aceitas('||tr||') Rejeitadas('||trr||') Indicador('||indicador||') Valor Faixa('||_vr_fator_faixa||')' into de_processamento;
+			RAISE NOTICE '%',de_processamento;
+			
+			OPEN retorno FOR SELECT p_nu_contrato as nu_contrato, p_nu_tipo_grupo as nu_tipo_grupo,
+					p_dt_inicio_fatura as dt_inicio,p_dt_fim_fatura as dt_fim,indicador as vr_indicador,_vr_fator_faixa;
+
+
+			if(p_ic_registrar_valor = 'S') then
+				select 'S' into ic_ja_aplicado from gct.gcttb113_valor_indicador where
+				nu_tipo_grupo = p_nu_tipo_grupo and nu_contrato = p_nu_contrato
+				and dh_geracao_indicador = p_dt_fim_fatura
+				and nu_tipo_indicador = _nu_tipo_tipo_indicador;
+				if(ic_ja_aplicado is null) then
+					insert into gct.gcttb113_valor_indicador
+					values(_nu_tipo_tipo_indicador,p_nu_tipo_grupo,p_nu_contrato,p_dt_fim_fatura,p_dt_inicio_fatura,p_dt_fim_fatura,0,_vr_fator_faixa,'N',tr,trr,'Aceitas','Entregas',de_processamento);		
+				end if;
+			end if;		
+			RETURN (retorno);
+		end;
+	  $function$;

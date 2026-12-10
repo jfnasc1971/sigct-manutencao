@@ -1,0 +1,58 @@
+# Arquivos temporários e locks (Office / LibreOffice)
+.~*
+.~lock.*
+~$*
+
+# Logs
+logs/
+*.log
+
+# Backups e diretórios de trabalho/saída locais
+bkp/
+Backup/
+bkp.src/
+src/
+Demonstrativos/
+lib/
+word/
+exportados/
+
+# Configurações sensíveis, credenciais e tokens
+config.properties
+DATABASE/config.properties
+LtpaToken2.txt
+*.keystore
+.env
+.env.*
+!.env.example
+!*.example
+
+# Compactados, binários, dumps e mídia
+*.zip
+*.tar.gz
+*.rar
+*.ear
+*.jar
+*.har
+*.dump
+*.mp4
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# IDEs e editores
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+.history/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

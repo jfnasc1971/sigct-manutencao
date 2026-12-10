@@ -1,0 +1,474 @@
+﻿TABELA;SITUACAO;COMENTARIO
+_gctvw020_unidade;NOK;N/A
+gcttb001_area_interna;OK;Area interna e a representacao
+gcttb002_contratante_EXCLUIR;NOK;N/A
+gcttb002_controle_acesso;OK;#10 Sao as pessoas empregados 
+gcttb003_codigo_sitio;OK;Sitio ou site e a denominacao 
+gcttb004_area_sistema;NOK;N/A
+gcttb005_solicitacao;OK;Armazenar as solicitacoes advi
+gcttb006_tipo_categoria;NOK;N/A
+gcttb007_valor_contrato;NOK;N/A
+gcttb008_tipo_situacao_demanda;OK;Este objeto armazena os estado
+gcttb009_tipo_demanda;OK;Tipos de demanda. Exemplos: Ma
+gcttb010_contrato;OK;O contrato e sempre de um forn
+gcttb011_fornecedor;OK;Sao empresas privadas de tecno
+gcttb012_contrato_carteira;OK;Relacao dos sistemas que o con
+gcttb013_forma_contrato;NOK;N/A
+gcttb014_unidade_medida;OK;PF, HORA, MOEDA,
+gcttb015_tipo_servico;OK;novo desenvolvimeto, evolutiva
+gcttb016_tipo_forma;OK;Tipos de Forma de Contratacao 
+gcttb017_servico_forma;OK;Formas de contratacao de um se
+gcttb018_uniao_servico;NOK;N/A
+gcttb019_forma_etapa;NOK;N/A
+gcttb020_tipo_etapa;NOK;N/A
+gcttb020_unidade;NOK;N/A
+gcttb021_demanda;OK;Registro da demanda e a formal
+gcttb022_solicitacao_demanda;OK;Solicitacoes vinculadas a Dema
+gcttb023_ordem_servico;OK;Ordem de servico e o objeto ma
+gcttb024_tipo_objeto;OK;Web, DB2, Risco, Emprestar
+gcttb025_etapa_contratacao;NOK;N/A
+gcttb026_entrega;NOK;N/A
+gcttb027_movimento_entrega;NOK;N/A
+gcttb028_tipo_situacao_entrega;OK;Tipos de situacao da entrega.
+gcttb029_carteira_modulo;NOK;N/A
+gcttb030_carteira;OK;Conjunto de sistemas. Exemplo 
+gcttb031_sequencial_demanda;NOK;N/A
+gcttb032_tipo_grupo;NOK;N/A
+gcttb033_grupo_contrato;OK;Para fazer limite orcamentario
+gcttb034_etapa_contrato;NOK;N/A
+gcttb035_diligencia;OK;Tabela que armazena o vinculo 
+gcttb036_extrato_contrato;OK;Conhecer os saldos disponiveis
+gcttb037_empregado_caixa;NOK;N/A
+gcttb037_empregado_caixa_temp;NOK;N/A
+gcttb038_unidade_caixa;NOK;N/A
+gcttb039_sistema;OK;Verificar base SIAPP. Verifica
+gcttb040_modulo;OK;Verificar base SIAPP. Verifica
+gcttb041_aval_contr_pergunta;NOK;N/A
+gcttb042_pessoa;OK;Representantes sao pessoas fis
+gcttb043_pessoa_fornecedor;NOK;N/A
+gcttb044_tipo_situacao_os;OK;Este objeto armazena os estado
+gcttb045_uniao_forma;NOK;N/A
+gcttb046_contrato_demanda;OK;Esta e a Associacao de Fornece
+gcttb047_servico_area;OK;Servicos que a area pode regis
+gcttb048_avaliacao_entrega;NOK;N/A
+gcttb049_tipo_quantidade;OK;Quantidade de valores que uma 
+gcttb050_forma_quantidade;NOK;N/A
+gcttb051_quantidade_ordem_serv;NOK;N/A
+gcttb052_contato;OK;Essa tabela armazenara os meio
+gcttb053_tipo_preco;OK;Tipo de Preco. Exemplo: Preco 
+gcttb054_preco_forma;NOK;N/A
+gcttb055_servico_contrato;NOK;N/A
+gcttb056_tipo_faixa;NOK;N/A
+gcttb057_valor_faixa;NOK;N/A
+gcttb058_pendencia_entrega;OK;Registro de Pendencias unicas 
+gcttb059_aval_contr_resposta;NOK;N/A
+gcttb060_aval_contr_perg_resp;NOK;N/A
+gcttb061_produtividade;OK;Produtividade e um fator de aj
+gcttb062_avaliacao_contratada_os;NOK;N/A
+gcttb063_permissao_usuario;OK;Define permissões para emprega
+gcttb064_valor_contrato;OK;Tabela contendo os valores e v
+gcttb065_item_portfolio;OK;Tabela que contém os dados dos
+gcttb066_avaliacao_os;OK;#10 A CAIXA realiza avaliacao 
+gcttb067_solicita_altera_preco;OK;#10 Solicitacao de alteracao d
+gcttb068_tipo_atlzco_contrato;OK;Tabela de Tipo de Atualização 
+gcttb069_movimento_ordem_servico;NOK;N/A
+gcttb070_movimento_demanda;NOK;N/A
+gcttb071_rubrica;NOK;N/A
+gcttb072_tipo_contrato;NOK;N/A
+gcttb073_tipo_atendimento_epzdo;NOK;N/A
+gcttb074_usuario_fornecedor;NOK;N/A
+gcttb075_perfil_acesso;NOK;N/A
+gcttb076_acao_perfil;NOK;N/A
+gcttb077_perfil_acao;NOK;N/A
+gcttb078_demanda_alterada;NOK;N/A
+gcttb079_encarteiramento;NOK;N/A
+gcttb080_categoria_forma_contrato;NOK;N/A
+gcttb081_tipo_categoria_forma;NOK;N/A
+gcttb082_tipo_forma_contrato;NOK;N/A
+gcttb083_tipo_tipo_forma_contrato;NOK;N/A
+gcttb084_situacao_carteira_site;NOK;N/A
+gcttb085_situacao_equipe;OK;Situacao da Equipe.
+gcttb086_retorno;NOK;N/A
+gcttb086_solicitacao_equipe;OK;Solicitacoes da equipe, e a re
+gcttb087_equipe;OK;Equipes dos Contratos Agil. Di
+gcttb088_ciclo_trabalho;OK;Sprints e acionamentos da equi
+gcttb088_retorno;NOK;N/A
+gcttb089_area_contrato;OK;Para vincular Area responsavel
+gcttb090_solicita_compressao_prazo;NOK;N/A
+gcttb091_prazo_tipo_contagem;NOK;N/A
+gcttb092_situacao_atendimento;OK;Situacao dos ciclos de trabalh
+gcttb093_sequencial_equipe;OK;Serve para fazer a numeracao s
+gcttb094_dicionario_pergunta;OK;Dicionario com todas as pergun
+gcttb095_dicionario_resposta;OK;Dicionario com todas as respos
+gcttb096_frmro_prgna_rspsa_grpo;OK;Formulario do dicionario de da
+gcttb097_qntde_membros_equipe;OK;Quantidade de membros efetivos
+gcttb098_frmro_prgna_rspsa_eqpe;OK;Formulario do questionario de 
+gcttb099_stco_atendimento_agrupador;OK;Agrupador das situações dos at
+gcttb100_termo;OK;#20 Todo termo emitido devera 
+gcttb101_solicitacao_termo;OK;Armazenar as Solicitacoes da D
+gcttb102_fatura;NOK;N/A
+gcttb103_faturamento;NOK;N/A
+gcttb104_sequencial_termo;NOK;N/A
+gcttb105_ordem_pagamento;NOK;N/A
+gcttb106_tipo_termo;OK;Tipos de termos reconhecidos p
+gcttb107_tipo_motivo_termo;OK;#10 Devera ser gravado a orige
+gcttb108_amsta_termo_ordm_pgmno;NOK;N/A
+gcttb109_tipo_situacao_fatura;OK;Situacoes da Fatura. Exemplos:
+gcttb110_tipo_situacao_termo;OK;Situacoes do Termo: “Gerada”, 
+gcttb111_ajuste;NOK;N/A
+gcttb112_tipo_indicador;NOK;N/A
+gcttb113_valor_indicador;NOK;N/A
+gcttb114_motivo_ajuste;NOK;N/A
+gcttb115_grupo_indicador;OK;Associativa de grupo e indicad
+gcttb116_tipo_situacao_op;OK;#10 Dominio de situacoes possi
+gcttb117_pendencia_termo;OK;Armazena as pendecia que nao p
+gcttb118_motivo_pendencia_termo;OK;Armazena o motivo das pendenci
+gcttb119_amostra_entrega_indicador;NOK;N/A
+gcttb120_amostra_indicador;OK;Base historica de amostra dos 
+gcttb121_amostra_retencao_ta;NOK;N/A
+gcttb122_situacao_entrega_indicador;NOK;N/A
+gcttb123_funcao_agrupador;NOK;N/A
+gcttb124_amostra_termo_indicador;NOK;N/A
+gcttb125_indicador_agrupador;NOK;N/A
+gcttb126_valor_indicador_sistema;NOK;N/A
+gcttb127_situacao_termo_indicador;NOK;N/A
+gcttb128_tipo_termo_indicador;NOK;N/A
+gcttb129_integrar_area_interna;OK;DE-PARA que une o sistema, mod
+gcttb130_calculo_indicador;NOK;N/A
+gcttb130_integrar_sistema;OK;DE-PARA entre sistemas e modul
+gcttb131_integrar_contrato;OK;D- PARA entre empresa executor
+gcttb131_tipo_faixa_indicador;NOK;N/A
+gcttb132_integrar_tipo_servico;OK;DE PARA entre servico do siste
+gcttb133_integrar_tipo_forma;OK;DE PARA entre Modalidade, Form
+gcttb134_integracao_externa;OK;Dados recuperadas dos sistemas
+gcttb135_hstro_intgo_externa;OK;Dados recuperadas dos historic
+gcttb136_ctlgo_sistema_intgo;OK;Catalogo de sistema/projetos q
+gcttb137_integrar_contagem;NOK;N/A
+gcttb138_codigo_agrupador_indicador;NOK;N/A
+gcttb139_area_tipo_area;NOK;N/A
+gcttb140_contrato_tipo_area;NOK;N/A
+gcttb141_tipo_area;OK;#10 Tipificacao de areas
+gcttb142_condicao_vdp;NOK;N/A
+gcttb143_stco_entrega_cndc_vdp;NOK;N/A
+gcttb144_situacao_os_cndc_vdp;NOK;N/A
+gcttb145_repactuacao;OK;#10 Cadastro de repactuacoes e
+gcttb146_preco_forma_repactuar;OK;#10 RN001 Preco Vigente para E
+gcttb147_tipo_servico_indicador;NOK;N/A
+gcttb148_tipo_contagem_indicador;NOK;N/A
+gcttb149_permissao_contratacao;OK;Mapeamento das ações controlad
+gcttb150_cntrle_stco_entrega;OK;Mapeamento das situações da en
+gcttb151_tipo_solicitacao;OK;Tipos de solicitação cadastrad
+gcttb152_situacao_solicitacao;OK;Situação da solicitação no GID
+gcttb153_cntrle_stco_ordem_servico;OK;Mapeamento das situações da or
+gcttb154_rubrica_contrato_equipe;OK;Vigência da rubrica padrao par
+gcttb155_entidade_afetada;NOK;N/A
+gcttb156_arquivo_empenho;NOK;N/A
+gcttb157_indicador_termo;NOK;N/A
+gcttb158_autorizacao_contratacao;OK;Lista de contratações tradicio
+gcttb159_tipo_stco_atrzco_contratacao;OK;Tipos de situação da autorizaç
+gcttb160_termo_aplca_indcr;NOK;N/A
+gcttb161_acionamento_aplca_indcr;NOK;N/A
+gcttb162_situacao_entrega_redutor_erro;NOK;N/A
+gcttb163_tipo_contagem;NOK;N/A
+gcttb164_grupo_cntro_fator_cnvro;NOK;N/A
+gcttb165_preco_contrato_equipe;OK;Apenas para os contratos Agil 
+gcttb166_ausencia_servico_extra;OK;Acrescimo e descrescimo de dia
+gcttb167_atendimento_item_trbho;OK;De-Para entre tipos de atendim
+gcttb168_cntro_grupo_srvco_forma;OK;Tabela que contém os parametro
+gcttb169_tipo_situacao_ajuste;OK;Situações do Ajuste. 1 - Agend
+gcttb170_termo_equipe;OK;Armazena os Termos gerados de 
+gcttb171_valor_indicador_ciclo_trabalho;NOK;N/A
+gcttb172_valor_indicador_equipe;NOK;N/A
+gcttb173_grupo_indicador_vinculo;NOK;N/A
+gcttb174_grupo_indicador_situacao;NOK;N/A
+gcttb175_amostra_equipe;NOK;N/A
+gcttb176_amostra_ciclo_trabalho;NOK;N/A
+gcttb177_amostra_solicitacao_equipe;NOK;N/A
+gcttb178_amostra_solicitacao;NOK;N/A
+gcttb179_amostra_solicitacao_bef;NOK;N/A
+gcttb180_amostra_ausencia_servico_extra;NOK;N/A
+gcttb181_amostra_devolucao_solicitacao;NOK;N/A
+gcttb182_amostra_pendencia_solicitacao;NOK;N/A
+gcttb183_amostra_qntde_membros_equipe;NOK;N/A
+gcttb184_ajuste_agil;OK;Solução tecnica de controle do
+gcttb185_stco_ajuste_equipe;OK;Situacao do ajuste da equipe.
+gcttb186_termo_ajuste_equipe;OK;Solução tecnica de controle do
+gcttb187_ajuste_agil_equipe;OK;Solução tecnica de controle do
+gcttb188_stco_atrzco_movimentacao_termo;OK;Situacao da Autorizacao para m
+gcttb189_movimentacao_termo;OK;Solicitações de movimentação d
+gcttb190_tipo_stco_agendamento_movimentacao;OK;Tipo de agendamento da movimen
+gcttb191_servico_entregue;OK;Tabela que mantem a relacao en
+gcttb192_servico_contratado;OK;Tabela que mantem a relacao en
+gcttb193_servico_atraso;OK;Tabela que mantem a relacao en
+gcttb194_servico_devolvido;OK;Tabela que mantem a relacao en
+gcttb195_servico_entregue_amostra;NOK;N/A
+gcttb196_servico_contratado_amostra;NOK;N/A
+gcttb197_servico_atraso_amostra;NOK;N/A
+gcttb198_servico_devolvido_amostra;NOK;N/A
+gcttb199_avlco_atndmnto_equipe;OK;Armazena as avaliações para o 
+gcttb199_tarefa_vinculacao;NOK;N/A
+gcttb200_mensuracao_rtc;NOK;N/A
+gcttb200_sistema_operacional;OK;#10 Sao os nomes dos sistemas 
+gcttb201_area_projeto;NOK;N/A
+gcttb202_tipo_area_projeto;NOK;N/A
+gcttb203_amostra_externa;OK;#10 Espelho/amostragem das ent
+gcttb204_atributo_destino;NOK;N/A
+gcttb205_atributo_origem;OK;#10 Cadastro ou catalogo dos a
+gcttb206_atrto_origem_destino;OK;#10 DE_PARA de campos/atributo
+gcttb207_entidade_origem;OK;#10 Cadastro ou catalogos dos 
+gcttb208_dmno_vlr_transformado;OK;#10 E um dominio de valor do R
+gcttb209_amostra_entrega_extna;NOK;N/A
+gcttb210_entidade_destino;OK;Sao os Destinos conhecidos atu
+gcttb211_ctlgo_entidade_area;NOK;N/A
+gcttb212_entde_origem_destino;OK;#10 E o DE-PARA de entidades d
+gcttb213_hstro_situacao_amsta;OK;#10 Historico das alteracoes/e
+gcttb214_atributo_valor_cmpmo;NOK;N/A
+gcttb215_amsta_extna_prlnr;OK;#10 Espelho/amostragem das ent
+gcttb216_rejeicao_rtc;NOK;N/A
+gcttb217_pendencia_rtc;NOK;N/A
+gcttb218_carga_rtc;NOK;N/A
+gcttb219_contrato_sistema_rtc;NOK;N/A
+gcttb220_area_projeto_rtc;NOK;N/A
+gcttb221_erro_integracao_rtc;NOK;N/A
+gcttb222_execucao_batch;NOK;N/A
+gcttb223_tipo_execucao_batch;NOK;N/A
+gcttb224_link_demanda_pendente;NOK;N/A
+gcttb225_pendencia_solicitacao;OK;Solucao tecnica.
+gcttb226_devolucao_solicitacao;OK;Solucao tecnica para manter as
+gcttb227_empregado_autenticado;NOK;N/A
+gcttb228_atributo_cntro_custo;OK;Identificador único do atribut
+gcttb229_registro_atualizacao_slctco;NOK;N/A
+gcttb230_area_projeto_acesso_restrito;NOK;N/A
+gcttb231_amostra_membros;NOK;N/A
+gcttb232_amostra_parametro_grupo_contrato;NOK;N/A
+gcttb233_amostra_preco_grupo;NOK;N/A
+gcttb234_amostra_preco_perfil_grupo;NOK;N/A
+gcttb235_amostra_parametro_indicador_grupo_contrato;NOK;N/A
+gcttb236_amostra_parametro_faixa_indicador;NOK;N/A
+gcttb237_amostra_grupo_indicador_situacao;NOK;N/A
+gcttb238_preco_grupo_repactuar_agil;NOK;N/A
+gcttb239_valor_previsto_repactuar;NOK;N/A
+gcttb240_tp_frma_calculo_pgto;OK;As formas de cálculo de pagame
+gcttb241_tp_categoria_servico;NOK;N/A
+gcttb242_categoria_servico;NOK;N/A
+gcttb243_ferramenta_suporte;NOK;N/A
+gcttb244_quantidade_contratacao;NOK;N/A
+gcttb245_grupo_frmnta_suporte;NOK;N/A
+gcttb246_frmnta_sprte_equipe;NOK;N/A
+gcttb247_qntde_cntrtcao_termo;NOK;N/A
+gcttb248_frmta_suporte_termo;NOK;N/A
+gcttb249_ctgra_servico_termo;NOK;N/A
+gcttb250_equipe_epzdo;NOK;N/A
+gcttb251_vgnca_mbro_eqpe_epzdo;NOK;N/A
+gcttb252_equipe_epzdo_cntro;NOK;N/A
+gcttb253_solicitacao_eqpe_epzdo;NOK;N/A
+gcttb254_ciclo_eqpe_epzdo;NOK;N/A
+gcttb255_qntde_solicitacao;NOK;N/A
+gcttb256_ciclo_slctco_eqpe_epzdo;NOK;N/A
+gcttb257_tipo_agrupamento;NOK;N/A
+gcttb258_agrupamento;NOK;N/A
+gcttb259_ausencia_extra_epzdo;NOK;N/A
+gcttb260_tipo_lancamento;NOK;N/A
+gcttb261_agrupamento_empregado;NOK;N/A
+gcttb262_eqpe_epzdo_membro_squad;NOK;N/A
+gcttb263_nota_codigo;NOK;N/A
+gcttb264_amsta_equipe;NOK;N/A
+gcttb265_amsta_solicitacao;NOK;N/A
+gcttb266_amsta_slctco_equipe;NOK;N/A
+gcttb267_amsta_ciclo_trabalho;NOK;N/A
+gcttb268_amsta_membros_equipe;NOK;N/A
+gcttb269_valor_indicador_contratada;OK;Indicadores calculados para a 
+gcttb270_empenho_termo_epzdo;NOK;N/A
+gcttb271_empenho_equipe_epzdo;NOK;N/A
+gcttb272_empenho_preco_eqpe_epzdo;NOK;N/A
+gcttb273_empenho_valor_area_epzdo;NOK;N/A
+gcttb274_empenho_valor_rubrica_epzdo;NOK;N/A
+gcttb275_empenho_membros_epzdo;NOK;N/A
+gcttb276_carga_squad;NOK;N/A
+gcttb277_carga_emprgdo_cntrto;NOK;N/A
+gcttb278_controle_carga;NOK;N/A
+gcttb279_hstrco_carga;NOK;N/A
+gcttb280_prtcpcao_eqpe_epzdo_empenho;NOK;N/A
+gcttb281_prtcpcao_slctco_epzdo_empenho;NOK;N/A
+gcttb282_distribucao_epzdo_empenho;NOK;N/A
+gcttb283_agendamento_indicador;OK;Agemdanmento da execução dos i
+gcttb284_amsta_qntde_mbro_eqpe_prfl;NOK;N/A
+gcttb285_produtividade_min_exigida;NOK;N/A
+gcttb286_faixa;NOK;N/A
+gcttb287_faixa_valor;NOK;N/A
+gcttb288_tipo_orcamento;OK;Tipos de Orçamento.
+gcttb289_controle_batch;OK;Agendamento para (re)execução 
+gcttb290_tipo_atendimento;OK;Este objeto armazena os tipos 
+gcttb291_carga_servico_qualidade_api;NOK;N/A
+gcttb292_servico_qualidade;NOK;N/A
+gcttb293_insumos_indicador_equipe;OK;Tabela que armazena os insumos
+gcttb296_ausencia_equipe;NOK;N/A
+gcttb297_srvco_extra_equipe;NOK;N/A
+gcttb298_parametros;NOK;N/A
+gcttb299_alteracao_amostra;NOK;N/A
+gcttb300_historico;NOK;N/A
+gcttb301_historico_demanda;NOK;N/A
+gcttb302_hstro_ordem_servico;NOK;N/A
+gcttb303_historico_entrega;NOK;N/A
+gcttb304_hstro_slcto_demanda;NOK;N/A
+gcttb305_hstro_cntro_demanda;NOK;N/A
+gcttb306_hstro_termo;NOK;N/A
+gcttb307_hstro_qntde_ordem_srvco;NOK;N/A
+gcttb308_historico_equipe;NOK;N/A
+gcttb309_hstro_area_projeto_rtc;NOK;N/A
+gcttb310_hstro_solicitacao;OK;Histórico das alterações da si
+gcttb310_justificativa_ajuste_equipe;OK;Registro de justificativas par
+gcttb311_hstro_vinculacao_solicitacao_equipe;NOK;N/A
+gcttb312_amostra_qtd_cntrtcao;NOK;N/A
+gcttb313_amostra_frmnta_sprte;NOK;N/A
+gcttb314_amostra_ctgra_srvco;NOK;N/A
+gcttb315_hstro_preco_contrato;OK;Registro de histrico de manute
+gcttb316_amostra_grpo_frmnta_sprte;NOK;N/A
+gcttb317_amostra_frmnta_sprte_eqpe;NOK;N/A
+gcttb318_amostra_avlco_atnto_eqpe;NOK;N/A
+gcttb319_hstrco_nota_codigo;NOK;N/A
+gcttb320_amostra_idsw;NOK;N/A
+gcttb321_carga_amostra_idsw;NOK;N/A
+gcttb322_sistema_idsw;NOK;N/A
+gcttb323_amostra_iqra;NOK;N/A
+gcttb324_situacao_iqra_indicador;NOK;N/A
+gcttb325_situacao_iqra;NOK;N/A
+gcttb326_amostra_iqsa;NOK;N/A
+gcttb327_hstro_altrcao_slctco_rtc;NOK;N/A
+gcttb350_amostra_equipe_epzdo;NOK;N/A
+gcttb351_amostra_vgnca_mbro_eqpe_epzdo;NOK;N/A
+gcttb352_amostra_equipe_epzdo_cntro;NOK;N/A
+gcttb353_amostra_solicitacao_eqpe_epzdo;NOK;N/A
+gcttb354_amostra_ciclo_eqpe_epzdo;NOK;N/A
+gcttb355_amostra_qntde_solicitacao;NOK;N/A
+gcttb356_amostra_ciclo_slctco_eqpe_epzdo;NOK;N/A
+gcttb357_amsta_eqpe_epzdo_membro_squad;NOK;N/A
+gcttb360_hstrco_equipe_epzdo;NOK;N/A
+gcttb361_hstrco_contrato;NOK;N/A
+gcttb362_produtividade_min_exigida_hstrco;NOK;N/A
+gcttb363_alteracao_amostra_hstrco;NOK;N/A
+gcttb400_extrato_financeiro_contrato;NOK;N/A
+gcttb401_amsta_termo_ordm_pgmno_equipe;NOK;N/A
+gcttb402_ordm_pgmno_ajuste;NOK;N/A
+gcttb403_termo_aceite_fiscal;OK;Tabela que contem o termo de a
+gcttb404_situacao_aceite_termo;OK;Tabela que contem as informaco
+gcttb405_comunidade;OK;Tabela que contem as comunidad
+gcttb406_comunidade_contrato;OK;Tabela para tratar a relacao e
+gcttb407_comunidade_empregado;OK;Tabela que informa se o empreg
+gcttb408_preposto;NOK;N/A
+gcttb409_preposto_contrato;NOK;N/A
+gcttb410_contrato_externo;NOK;N/A
+gcttb411_preposto_sitio;NOK;N/A
+gcttb412_cargo;OK;#11 Armazena os cargos que o p
+gcttb413_preposto_cargo;NOK;N/A
+gcttb414_solicitacao_profissional;OK;Tabela que tera a composicao d
+gcttb415_sistema_solicitacao;OK;Tabela que relaciona os sistem
+gcttb416_profissional_desligado;OK;Tabela que comtem a relacao de
+gcttb417_profissional_contratacao;OK;Tabela que contem o perfil, gr
+gcttb418_membros;OK;Membros da Equipe. Armazenar o
+gcttb419_vigencia_membros_equipe;OK;Contem a informacao de qual vi
+gcttb420_amostra_vigencia_membros_equipe;OK;AMOSTRA Contem a informacao de
+gcttb421_rprcsmnto_indicador;NOK;N/A
+gcttb422_rprcsmnto_amostra_entrega_indicador;NOK;N/A
+gcttb423_rprcsmnto_amostra_termo_indicador;NOK;N/A
+gcttb424_rprcsmnto_valor_indicador;NOK;N/A
+gcttb425_carga_service_now;NOK;N/A
+gcttb426_erro_vinculacao;NOK;N/A
+gcttb427_iteracao_service_now;NOK;N/A
+gcttb500_empenho_termo;OK;Empenho. Consolidação dos valo
+gcttb501_empenho_rubrica;OK;Empenho Rubrica. Consolidação 
+gcttb502_empenho_indicador;OK;Empenho Indicador. Consolidaçã
+gcttb503_empenho_areas_pagamento;OK;Empenho Area Pagamento. Consol
+gcttb504_empenho_equipe;OK;Empenho. Solução tecnica de co
+gcttb505_empenho_ciclo_trabalho;NOK;N/A
+gcttb506_empenho_servico;NOK;N/A
+gcttb521_perfil_profissional;OK;Contem a informacao dos perfil
+gcttb522_dstrbco_profissional_perfil;OK;Tabela que ira armazenar a qua
+gcttb523_qntde_membro_equipe_perfil;OK;Quantidade de membros efetivos
+gcttb524_preco_cntrto_equipe_perfil;OK;Apenas para os contratos Agil 
+gcttb525_amostra_qntde_membros_perfil;OK;Amostra. Copia dos dados das Q
+gcttb526_qntde_membro_termo_perfil;OK;Armazenar a quantidade de memb
+gcttb527_preco_grupo_termo;OK;Armazenar o valor do preco uti
+gcttb590_rateio_custos_demanda;OK;Dados de registro do rateio do
+gcttb591_valor_pedido_custos_demanda;OK;Dados do Arquivo de Planilha E
+gcttb592_valor_rateio_custos_demanda;OK;Dados do Arquivo de Planilha E
+gcttb593_amostra_rateio_custos_demanda;OK;Amostra dos termos considerado
+gcttb594_motivo_falha_rateio_custos_demanda;OK;Cadastro dos possíveis motivos
+gcttb595_amostra_rateio_custos_demanda_slcto;NOK;N/A
+gcttb596_amostra_rateio_custos_demanda_falha;OK;Amostra das falhas encontradas
+gcttb600_dstrbco_custo;NOK;N/A
+gcttb601_dstrbco_custo_contratacao;NOK;N/A
+gcttb602_dstrbco_custo_solicitacao;NOK;N/A
+gcttb603_dstrbco_custo_arquivo;NOK;N/A
+gcttb700_empenho;OK;Armazena os dados do empenhos 
+gcttb701_termo_equipe_empenho;OK;Armazena os termos gerados par
+gcttb702_equipe_empenho;OK;9.2. Dados gravados dos termos
+gcttb703_qntde_membros_equipe_empenho;OK;Armazena os dados das quantida
+gcttb704_ausencia_servico_extra_empenho;OK;Armazena os dados das horas ex
+gcttb705_grupo_contrato_empenho;OK;Armazena os dados dos grupos d
+gcttb706_preco_contrato_equipe_empenho;OK;Armazena os dados dos precos d
+gcttb707_valor_indicador_equipe_empenho;OK;9.6. Dados gravados referente 
+gcttb708_participacao_equipe_empenho;OK;9.7. Dados gravados referente 
+gcttb709_participacao_ciclo_empenho;OK;9.8. Dados gravados referente 
+gcttb710_participacao_slctco_empenho;OK;Armazena os dados da participa
+gcttb711_valor_solicitacao_empenho;OK;Armazena os dados dos valores 
+gcttb712_valor_ociosidade_empenho;OK;Armazena os dados dos valores 
+gcttb713_valor_ajuste_equipe;OK;Armazena os dados dos valores 
+gcttb714_empenho_rubrica_grupo;NOK;N/A
+gcttb715_valor_rubrica_empenho;NOK;N/A
+gcttb716_valor_rubrica_centro_custo_empenho;NOK;N/A
+gcttb717_valor_rubrica_sistema_empenho;NOK;N/A
+gcttb718_valor_rubrica_sistema_undde_csto_empenho;NOK;N/A
+gcttb719_valor_area_contratante_empenho;NOK;N/A
+gcttb720_valor_indicador_equipe_ciclo_empenho;NOK;N/A
+gcttb721_faturamento_retencao;OK;Armazena os Termos para a rete
+gcttb722_tipo_situacao_pagamento;OK;Situacao do pagamento
+gcttb723_amostra_faturamento_retencao;NOK;N/A
+gcttb725_tipo_situacao_retencao;NOK;N/A
+gcttb726_tipo_motivo_retencao;NOK;N/A
+gcttb727_faturamento_motivo_retencao;NOK;N/A
+gcttb728_vinculacao_registro_erro;NOK;N/A
+gcttb729_retorno;NOK;N/A
+gcttb729_solicitacao_equipe_vinculacao;OK;Identifica as solicitações que
+gcttb730_empenho_termo;NOK;N/A
+gcttb731_empenho_termo_indicador;NOK;N/A
+gcttb732_empenho_termo_solicitacao;NOK;N/A
+gcttb733_empenho_solicitacao_termo;NOK;N/A
+gcttb734_tipo_item_demanda;NOK;N/A
+gcttb735_vinc_tipo_item_grupo;NOK;N/A
+gcttb736_carga_colaboradores_desligados_api;NOK;N/A
+gcttb737_colaboradores_desligados_api;NOK;N/A
+gcttb738_hstco_vigencia_membro_individual;NOK;N/A
+gcttb900_backup_005;NOK;N/A
+gcttb900_carga_faturamento;NOK;N/A
+gcttb900_carga_solicitacao;NOK;N/A
+gcttb900_hstco_objetos_bd;NOK;N/A
+gcttb900_rtc20980853_1;NOK;N/A
+gcttb900_rtc21071845_1;NOK;N/A
+gcttb900_rtc22586476_1;NOK;N/A
+gcttb900_rtc22586476_2;NOK;N/A
+gcttb900_rtc23904004_1;NOK;N/A
+gcttb900_rtc23904004_2;NOK;N/A
+gcttb900_rtc24422638_1;NOK;N/A
+gcttb900_rtc24422638_2;NOK;N/A
+gcttb900_rtc24422638_3;NOK;N/A
+gcttb900_rtc24422638_4;NOK;N/A
+gcttb900_rtc24508595_1;NOK;N/A
+gcttb900_rtc24508595_2;NOK;N/A
+gcttb900_rtc24508595_3;NOK;N/A
+gcttb900_rtc24508595_4;NOK;N/A
+gcttb900_stry00095242_dados;NOK;N/A
+gcttb900_stry00157711_1;NOK;N/A
+gcttb900_valida_vinculacao;OK;Validação da vinculação de sol
+gcttb901_atendimentos_dml;OK;Armazena as instruções SQL par
+gcttb902_vigencia_membros_copia;OK;Tabela utilizada para garantir
+gcttb910_sipgc_squad;NOK;N/A
+gctvw020_unidade;NOK;N/A
+gctvw026_feriado;NOK;N/A
+gctvw039_excucao_financeira_cntro;NOK;N/A
+gctvw045_valor_previsto_pago_contrato;NOK;N/A
+gctvw046_valor_previsto_pago_os_solicitacao;NOK;N/A
+termo_duplicados;NOK;N/A
+termo_duplicados2;NOK;N/A
+termo_duplicados3;NOK;N/A
+termo_duplicados4;NOK;N/A

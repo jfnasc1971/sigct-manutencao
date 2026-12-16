@@ -99,6 +99,8 @@ atendimentos as (
     sg_tipo_indicador,
     no_tipo_indicador,
     count(co_ciclo_trabalho) as qt_ciclo_trabalho,
+    sum(qt_itens_entregues) as qt_itens_entregues,
+    sum(qt_itens_contratados) as qt_itens_contratados,
     (qt_itens_entregues / qt_itens_contratados) as vr_calculo_indicador
   from 
     equipes
@@ -134,7 +136,9 @@ select
   dt_final_fatura,
   dt_considerar_fns,   
   sg_tipo_indicador,
-  no_tipo_indicador, 
+  no_tipo_indicador,
+  qt_itens_entregues,
+  qt_itens_contratados,
   vr_calculo_indicador/qt_ciclo_trabalho as vr_calculo_indicador,
   gct.gctfn120_recuperar_valor_faixa(
     nu_contrato, 

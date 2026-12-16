@@ -41,7 +41,7 @@ select
   ai.no_sigla_area "AREA",
   com.no_comunidade "COMUNIDADE",
   tg.no_tipo_grupo "GRUPO",
-  e.dt_considerar_fns "DATA CONSIDERAR FNS",  
+  e.dt_considerar_fns "DT. INICIO FNS",  
   cct.co_ciclo_trabalho "SPRINT",
   cct.dt_alvo_ciclo_trabalho "DT. ALVO SPRINT",
   s.co_solicitacao "HISTORIA/ITEM DE BACKLOG",

@@ -8,7 +8,7 @@ select
   f.dt_final_fatura "DT. FINAL FATURA",
   f.de_fatura "FATURA",
   f.nu_fatura "COD. FATURA",
-  e.dt_considerar_fns "DATA CONSIDERAR FNS",
+  e.dt_considerar_fns "DT. INICIO FNS",
   --
   s.co_solicitacao "HISTORIA/ITEM DE BACKLOG",
   ha.de_situacao_solicitacao "SITUACAO",

@@ -13,7 +13,7 @@ with cte as (
     f.nu_fatura::varchar "COD. FATURA",
     f.dt_inicio_fatura "DT. INICIO FATURA",
     f.dt_final_fatura "DT. FINAL FATURA",
-    e.dt_considerar_fns "DATA CONSIDERAR FNS",   
+    e.dt_considerar_fns "DT. INICIO FNS",   
     ti.sg_tipo_indicador AS "INDICADOR",
     (
       select
@@ -109,7 +109,7 @@ select
   "DT. FINAL FATURA",
   "FATURA",
   "COD. FATURA",
-  "DATA CONSIDERAR FNS",
+  "DT. INICIO FNS",
   "INDICADOR",
   cte."IE" AS "IE",
   cte."IE (PESO)",

@@ -17,8 +17,10 @@ select
   ti.no_tipo_indicador,
   ic.qt_perfil_contratados,
   ic.qt_desligamento_perfis,
-  vic.vr_calculo_indicador,
-  vic.vr_faixa_fns
+  ise.dt_inicio_indicador,
+  ise.dt_final_indicador,
+  vie.vr_calculo_indicador,
+  vie.vr_faixa_fns
 from
   gct.gcttb087_equipe e
   inner join gct.gcttb001_area_interna ai on ai.nu_area_interna = e.nu_area_interna
@@ -30,17 +32,28 @@ from
     and f.co_sitio = ai.co_sitio
     and f.nu_situacao_fatura = 2
   )
-  inner join gct.gcttb112_tipo_indicador ti on ti.nu_tipo_indicador = 40
-  inner join gct.gcttb269_valor_indicador_contratada vic on vic.nu_contrato = e.nu_contrato
-  inner join gct.gcttb295_insumos_indicador_contratada ic on (
-    ic.nu_contrato = vic.nu_contrato
-    and ic.dt_inicio_indicador = vic.dt_inicio_indicador
+  inner join gct.gcttb330_valor_indcdr_eqpe_previa vie on (
+    vie.nu_equipe = e.nu_equipe
+    and vie.nu_fatura = f.nu_fatura
+    and vie.nu_tipo_grupo = tg.nu_tipo_grupo
+    and vie.nu_contrato = c.nu_contrato
+    and vie.nu_tipo_indicador = 40
+  )
+  inner join gct.gcttb112_tipo_indicador ti on ti.nu_tipo_indicador = vie.nu_tipo_indicador
+  inner join gct.gcttb331_insumos_indcdr_eqpe_previa ise on (
+    ise.nu_equipe = vie.nu_equipe
+    and ise.nu_fatura = vie.nu_fatura
+    and ise.nu_tipo_grupo = vie.nu_tipo_grupo
+    and ise.nu_contrato = vie.nu_contrato
+    and ise.nu_tipo_indicador = vie.nu_tipo_indicador
+  )
+  left join gct.gcttb295_insumos_indicador_contratada ic on (
+    ic.nu_contrato = ise.nu_contrato
+    and ic.dt_inicio_indicador = ise.dt_inicio_indicador
   )
 where
-  vic.nu_contrato = 201
+  vie.nu_contrato = 201
   and e.nu_tipo_grupo = 10
-  and date_trunc('month', current_date - interval '3 month') + interval '1 month - 1 day' between vic.dt_inicio_indicador
-  and coalesce(vic.dt_final_indicador, '9999-12-31')
 order by
   c.no_contrato,
-  e.co_equipe 
+  e.co_equipe;

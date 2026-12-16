@@ -1,3 +1,95 @@
+select
+  e.co_equipe,
+  c.co_contrato,
+  c.no_contrato,
+  ai.no_sigla_area,
+  com.no_comunidade,
+  tg.no_tipo_grupo,
+  f.de_fatura,
+  f.nu_fatura :: varchar,
+  f.dt_inicio_fatura,
+  f.dt_final_fatura,
+  e.dt_considerar_fns,
+  ti.sg_tipo_indicador,
+  (
+    select
+      count(*)
+    from
+      gct.gcttb088_ciclo_trabalho cct
+      inner join gct.gcttb086_solicitacao_equipe se on (
+        se.nu_equipe = cct.nu_equipe
+        and se.nu_ciclo_trabalho = cct.nu_ciclo_trabalho
+      )
+  )
+from
+  gct.gcttb087_equipe e
+  inner join gct.gcttb001_area_interna ai on ai.nu_area_interna = e.nu_area_interna
+  inner join gct.gcttb405_comunidade com on com.nu_comunidade = ai.nu_comunidade
+  inner join gct.gcttb010_contrato c on c.nu_contrato = e.nu_contrato
+  inner join gct.gcttb032_tipo_grupo tg on tg.nu_tipo_grupo = e.nu_tipo_grupo
+  inner join gct.gcttb102_fatura f on (
+    f.nu_faturamento = c.nu_faturamento
+    and f.co_sitio = ai.co_sitio
+    and f.nu_situacao_fatura = 2
+  )
+  inner join gct.gcttb112_tipo_indicador ti on ti.nu_tipo_indicador = 36
+where
+  1 = 1
+  and tg.no_tipo_grupo = 'Desenvolvimento'
+  and c.nu_contrato = 202
+  and e.co_equipe = 'BRE202500500'
+
+
+select
+  e.co_equipe,
+  c.co_contrato,
+  c.no_contrato,
+  ai.no_sigla_area,
+  com.no_comunidade,
+  tg.no_tipo_grupo,
+  f.de_fatura,
+  f.nu_fatura::varchar,
+  f.dt_inicio_fatura,
+  f.dt_final_fatura,
+  e.dt_considerar_fns,   
+  ti.sg_tipo_indicador,
+  sum(ise.qt_itens_entregues),
+  sum(ise.qt_itens_contratados),
+  ise.vr_calculo_indicador,
+  vie.vr_faixa_fns
+from
+  gct.gcttb087_equipe e
+  inner join gct.gcttb001_area_interna ai on ai.nu_area_interna = e.nu_area_interna
+  inner join gct.gcttb405_comunidade com on com.nu_comunidade = ai.nu_comunidade
+  inner join gct.gcttb010_contrato c on c.nu_contrato = e.nu_contrato
+  inner join gct.gcttb032_tipo_grupo tg on tg.nu_tipo_grupo = e.nu_tipo_grupo
+  inner join gct.gcttb102_fatura f on (
+    f.nu_faturamento = c.nu_faturamento
+    and f.co_sitio = ai.co_sitio
+    and f.nu_situacao_fatura = 2
+  )
+  inner join gct.gcttb112_tipo_indicador ti on ti.sg_tipo_indicador = 'IE'
+  inner join gct.gcttb088_ciclo_trabalho cct on cct.nu_equipe = e.nu_equipe
+  inner join gct.gcttb086_solicitacao_equipe se on (
+    se.nu_equipe = cct.nu_equipe 
+    and se.nu_ciclo_trabalho = cct.nu_ciclo_trabalho
+    and cast(cct.dt_alvo_ciclo_trabalho as date) between f.dt_inicio_fatura and f.dt_final_fatura
+  )
+where
+  1 = 1
+  and tg.no_tipo_grupo = 'Desenvolvimento'
+  and c.nu_contrato = 202
+  and e.co_equipe = 'BRE202500500'
+;
+\q  
+
+
+
+
+
+
+
+
 select distinct
   e.co_equipe "EQUIPE",
   c.co_contrato "CODIGO CONTRATO",

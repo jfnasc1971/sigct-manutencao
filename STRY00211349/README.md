@@ -1,4 +1,4 @@
-# STRY00211349 — SIGCT: Relatório de Prévia de Indicadores (Contrato Unificado)
+# STRY00211349: SIGCT - Relatório de Prévia de Indicadores (Contrato Unificado)
 
 Relatório consolidado em Excel (`.xls`) — ou pacote `.zip` com um `.xls` por contrato — para acompanhamento prévio dos indicadores de **Desenvolvimento** e **Suporte**, insumos de cálculo, backlog e pendências de saneamento antes do fechamento oficial da fatura.
 

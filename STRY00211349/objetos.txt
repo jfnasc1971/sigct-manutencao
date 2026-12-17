@@ -1,0 +1,37 @@
+# Objetos de Banco de Dados Criados - STRY00211349
+# Prévia de Indicadores - Contrato Unificado
+
+## 1. Sequences (STRY00211349_02_DDL.sql)
+- gct.gctsq330_nu_valor_indicador
+- gct.gctsq331_nu_insumo_indicador
+
+## 2. Tabelas (STRY00211349_02_DDL.sql)
+- gct.gcttb330_valor_indcdr_eqpe_previa (PK: pk_gcttb330 em nu_valor_indicador)
+- gct.gcttb331_insumos_indcdr_eqpe_previa (PK: pk_gcttb331 em nu_insumo_indicador)
+
+## 3. Índices (STRY00211349_02_DDL.sql)
+- gct.ix_gcttb331_1 ON gct.gcttb331_insumos_indcdr_eqpe_previa (nu_fatura, nu_equipe, nu_tipo_grupo, nu_contrato)
+
+## 4. Functions (src/Objetos_BD/Functions/)
+- gct.gctfn189_processar_indicadores_previa(p_dt_referencia date, p_nu_matricula numeric, p_nu_contrato numeric DEFAULT NULL::numeric, p_nu_equipe numeric DEFAULT NULL::numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN189_PROCESSAR_INDICADORES_PREVIA_DDL.sql
+- gct.gctfn190_indcdr_eftvdde_suporte_previa(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_matricula numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN190_INDCDR_EFTVDDE_SUPORTE_PREVIA_DDL.sql
+- gct.gctfn191_indcdr_turnover_equipe_previa(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_matricula numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN191_INDCDR_TURNOVER_EQUIPE_PREVIA_DDL.sql
+- gct.gctfn192_calcular_fator_nivel_servico_previa(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_matricula numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN192_CALCULAR_FATOR_NIVEL_SERVICO_PREVIA_DDL.sql
+- gct.gctfn193_indcdr_efivdde_previa(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_matricula numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN193_INDCDR_EFIVDDE_PREVIA_DDL.sql
+- gct.gctfn194_indcdr_prdtvdde_previa(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_matricula numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN194_INDCDR_PRDTVDDE_PREVIA_DDL.sql
+- gct.gctfn195_indcdr_reducao_defeitos_previa(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_matricula numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN195_INDCDR_REDUCAO_DEFEITOS_PREVIA_DDL.sql
+- gct.gctfn196_indicador_nota_codigo_previa(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_matricula numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN196_INDICADOR_NOTA_CODIGO_PREVIA_DDL.sql
+- gct.gctfn197_indicador_qualidade_previa(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_matricula numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN197_INDICADOR_QUALIDADE_PREVIA_DDL.sql
+- gct.gctfn198_calcular_fator_nivel_servico_previa(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_matricula numeric)
+  Arquivo: src/Objetos_BD/Functions/GCTFN198_CALCULAR_FATOR_NIVEL_SERVICO_PREVIA_DDL.sql
+- gct.gctfn199_registrar_valor_indicador_equipe(p_nu_equipe numeric, p_nu_fatura numeric, p_dt_referencia date, p_nu_tipo_indicador numeric, p_vr_indicador numeric, p_ic_recupera_vr_faixa character DEFAULT 'S'::bpchar)
+  Arquivo: src/Objetos_BD/Functions/GCTFN199_REGISTRAR_VALOR_INDICADOR_EQUIPE_DDL.sql

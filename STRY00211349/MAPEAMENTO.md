@@ -1,210 +1,71 @@
-# Mapeamento de colunas e labels
+# Mapeamento do Relatório de Prévia de Indicadores (Contrato Unificado)
 
-O mapeamento descreve as colunas retornadas pelos scripts em `sql/`. As seções comuns se aplicam somente aos scripts indicados; as demais colunas aparecem nas seções específicas. Para expressões, é indicada a origem ou o cálculo, não uma coluna fictícia.
+Este documento mapeia todas as abas ativas do relatório gerado por `RelatorioIndicadoresContratoUnificadoXLSX`, relacionando **aba do Excel**, **consulta SQL em `sql/`**, **named native query no XML**, **DTO JPA** e **classe geradora da planilha**.
 
-## Colunas comuns de equipe e fatura
+---
 
-Aplicam-se aos scripts [01](sql/01_desenvolvimento_V7_ie.sql), [02](sql/02_desenvolvimento_V7_ip.sql), [03](sql/03_desenvolvimento_V7_iq.sql), [04](sql/04_desenvolvimento_V7_it.sql), [05](sql/05_desenvolvimento_V6_fns.sql), [06](sql/06_suporte_V1_ide.sql), [07](sql/07_suporte_V2_ie.sql), [08](sql/08_suporte_V2_it.sql), [09](sql/09_suporte_V1_fns.sql), [34](sql/34_quantidade_dias_atendimento_defeitos.sql) e [35](sql/35_backlog_desenvolvimento.sql).
+## 1. Visão Geral das Abas (Ordem no Relatório)
 
-| Coluna ou expressão | Label |
-|---|---|
-| `e.co_equipe` | `EQUIPE` |
-| `c.co_contrato` | `CODIGO CONTRATO` |
-| `c.no_contrato` | `CONTRATO` |
-| `ai.no_sigla_area` | `AREA` |
-| `com.no_comunidade` | `COMUNIDADE` |
-| `tg.no_tipo_grupo` | `GRUPO` |
-| `f.de_fatura` | `FATURA` |
-| `f.nu_fatura` | `COD. FATURA` |
-| `f.dt_final_fatura` | `DT. FINAL FATURA` |
-| `e.dt_considerar_fns` | `DATA CONSIDERAR FNS` |
+| # | Aba no Relatório | Script `sql/` | Named Native Query (`relatorio_indicadores_contrato_unificado.xml`) | DTO (`br.gov.caixa.sigct.dto`) | Classe XLSX (`br.gov.caixa.sigct.relatorios`) | Cabeçalho |
+| :-: | :--- | :--- | :--- | :--- | :--- | :---: |
+| 1 | **Dashboard** | [99_dashboard.sql](sql/99_dashboard.sql) | `INDICADOR_CO_UNIFICADO.99_DASHBOARD` | `IndicadorDashboardDTO` | `IndicadorDashboardDetalhesXLSX` | `BLUE` |
+| 2 | **IE(Desenvolvimento)** | [01_desenvolvimento_V7_ie.sql](sql/01_desenvolvimento_V7_ie.sql) | `INDICADOR_CO_UNIFICADO.01_DESENVOLVIMENTO_V7_IE` | `IndicadorDesenvolvimentoIeDTO` | `IndicadorDesenvolvimentoIeDetalhesXLSX` | `LIGHT_ORANGE` |
+| 3 | **IP(Desenvolvimento)** | [02_desenvolvimento_V7_ip.sql](sql/02_desenvolvimento_V7_ip.sql) | `INDICADOR_CO_UNIFICADO.02_DESENVOLVIMENTO_V7_IP` | `IndicadorDesenvolvimentoIpDTO` | `IndicadorDesenvolvimentoIpDetalhesXLSX` | `LIGHT_ORANGE` |
+| 4 | **IQ(Desenvolvimento)** | [03_desenvolvimento_V7_iq.sql](sql/03_desenvolvimento_V7_iq.sql) | `INDICADOR_CO_UNIFICADO.03_DESENVOLVIMENTO_V7_IQ` | `IndicadorDesenvolvimentoIqDTO` | `IndicadorDesenvolvimentoIqDetalhesXLSX` | `LIGHT_ORANGE` |
+| 5 | **IT(Desenvolvimento)** | [04_desenvolvimento_V7_it.sql](sql/04_desenvolvimento_V7_it.sql) | `INDICADOR_CO_UNIFICADO.04_DESENVOLVIMENTO_V7_IT` | `IndicadorDesenvolvimentoItDTO` | `IndicadorDesenvolvimentoItDetalhesXLSX` | `LIGHT_ORANGE` |
+| 6 | **FNS(Desenvolvimento)** | [05_desenvolvimento_V6_fns.sql](sql/05_desenvolvimento_V6_fns.sql) | `INDICADOR_CO_UNIFICADO.05_DESENVOLVIMENTO_V6_FNS` | `IndicadorDesenvolvimentoFnsDTO` | `IndicadorDesenvolvimentoFnsDetalhesXLSX` | `LIGHT_ORANGE` |
+| 7 | **Backlog (Desenvolvimento)** | [35_backlog_desenvolvimento.sql](sql/35_backlog_desenvolvimento.sql) | `INDICADOR_CO_UNIFICADO.35_BACKLOG_DESENVOLVIMENTO` | `IndicadorBacklogDesenvolvimentoDTO` | `IndicadorBacklogDesenvolvimentoDetalhesXLSX` | `LIGHT_ORANGE` |
+| 8 | **IE(Suporte)** | [07_suporte_V2_ie.sql](sql/07_suporte_V2_ie.sql) | `INDICADOR_CO_UNIFICADO.07_SUPORTE_V2_IE` | `IndicadorSuporteIeDTO` | `IndicadorSuporteIeDetalhesXLSX` | `PALE_BLUE` |
+| 9 | **IT(Suporte)** | [08_suporte_V2_it.sql](sql/08_suporte_V2_it.sql) | `INDICADOR_CO_UNIFICADO.08_SUPORTE_V2_IT` | `IndicadorSuporteItDTO` | `IndicadorSuporteItDetalhesXLSX` | `PALE_BLUE` |
+| 10 | **FNS(Suporte)** | [09_suporte_V1_fns.sql](sql/09_suporte_V1_fns.sql) | `INDICADOR_CO_UNIFICADO.09_SUPORTE_V1_FNS` | `IndicadorSuporteFnsDTO` | `IndicadorSuporteFnsDetalhesXLSX` | `PALE_BLUE` |
+| 11 | **Situações Solicitação** | [11_situacoes_solicitacao.sql](sql/11_situacoes_solicitacao.sql) | `INDICADOR_CO_UNIFICADO.11_SITUACOES_SOLICITACAO` | `IndicadorSituacoesSolicitacaoDTO` | `IndicadorSituacoesSolicitacaoDetalhesXLSX` | `PALE_BLUE` |
+| 12 | **Backlog (Suporte)** | [10_backlog_suporte.sql](sql/10_backlog_suporte.sql) | `INDICADOR_CO_UNIFICADO.10_BACKLOG_SUPORTE` | `IndicadorBacklogSuporteDTO` | `IndicadorBacklogSuporteDetalhesXLSX` | `PALE_BLUE` |
+| 13 | **Sem data efetiva** | [30_suporte_historias_pronto_concluido_sem_data_efetiva_registrada_V2.sql](sql/30_suporte_historias_pronto_concluido_sem_data_efetiva_registrada_V2.sql) | `INDICADOR_CO_UNIFICADO.30_SUPORTE_V1_HISTORIAS_PRONTO_CONCLUIDO_SEM_DATA_EFETIVA_REGISTRADA` | `IndicadorSuporteHistoriasSemDataEfetivaDTO` | `IndicadorSuporteHistoriasSemDataEfetivaDetalhesXLSX` | `LIGHT_GREEN` |
+| 14 | **Sem data início** | [31_suporte_historias_pronto_concluido_sem_data_inicio_registrada_V2.sql](sql/31_suporte_historias_pronto_concluido_sem_data_inicio_registrada_V2.sql) | `INDICADOR_CO_UNIFICADO.31_SUPORTE_V1_HISTORIAS_PRONTO_CONCLUIDO_SEM_DATA_INICIO_REGISTRADA` | `IndicadorSuporteHistoriasSemDataInicioDTO` | `IndicadorSuporteHistoriasSemDataInicioDetalhesXLSX` | `LIGHT_GREEN` |
+| 15 | **Concluídos sem Contagem** | [32_suporte_historias_pronto_concluido_sem_pf_registrado_V2.sql](sql/32_suporte_historias_pronto_concluido_sem_pf_registrado_V2.sql) | `INDICADOR_CO_UNIFICADO.32_SUPORTE_V1_HISTORIAS_PRONTO_CONCLUIDO_SEM_PF_REGISTRADO` | `IndicadorSuporteHistoriasSemPfDTO` | `IndicadorSuporteHistoriasSemPfDetalhesXLSX` | `LIGHT_GREEN` |
+| 16 | **Sem Contagem** | [33_solicitacoes_nao_contabilizadas_IP_V2.sql](sql/33_solicitacoes_nao_contabilizadas_IP_V2.sql) | `INDICADOR_CO_UNIFICADO.33_SOLICITACOES_NAO_CONTABILIZADAS_IP` | `IndicadorSolicitacoesNaoContabilizadasIpDTO` | `IndicadorSolicitacoesNaoContabilizadasIpDetalhesXLSX` | `LIGHT_GREEN` |
+| 17 | **Vigência Membros** | [37_vigencia_membros.sql](sql/37_vigencia_membros.sql) | `INDICADOR_CO_UNIFICADO.37_VIGENCIA_MEMBROS` | `IndicadorVigenciaMembrosDTO` | `IndicadorVigenciaMembrosDetalhesXLSX` | `LIGHT_GREEN` |
+| 18 | **Ausências Registradas** | [38_ausencias.sql](sql/38_ausencias.sql) | `INDICADOR_CO_UNIFICADO.38_AUSENCIAS` | `IndicadorAusenciasDTO` | `IndicadorAusenciasDetalhesXLSX` | `LIGHT_GREEN` |
 
-`f.nu_fatura` é convertido para `varchar`, exceto no script 34. No script 35, `e` representa uma tabela de amostra; nos demais, a tabela de equipe.
+> **Observação:** Todas as consultas de indicadores (`01`–`05`, `07`–`09`), saneamento (`30`–`33`) e o `Dashboard` (`99`) utilizam as tabelas de prévia `gct.gcttb330_valor_indcdr_eqpe_previa` e `gct.gcttb331_insumos_indcdr_eqpe_previa`.
 
-| Coluna | Label | Scripts |
-|---|---|---|
-| `f.dt_inicio_fatura` | `DT. INICIO FATURA` | 01–05, 07–09 e 35 |
-| `ti.sg_tipo_indicador` | `INDICADOR` | 01–09 |
+---
 
-No script 06, `DT. INICIO FATURA` consta na CTE, mas não no resultado final.
+## 2. Arquitetura Java da Funcionalidade
 
-## Colunas comuns de solicitação
+| Camada | Classe / Arquivo | Responsabilidade |
+| :--- | :--- | :--- |
+| **View** | `src/Fontes/sigct/sigct-web/src/main/webapp/view/teste/testeIndicadores.xhtml` | Seleção de contrato, disparo assíncrono da prévia (`<a4j:commandButton>` com ampulheta `<a4j:status>`) e download do relatório (`<h:commandButton>`). |
+| **Redirect** | `src/Fontes/sigct/sigct-web/src/main/webapp/view/teste/index.html` | Redireciona `/sigct/view/teste/` para `/sigct/view/teste/prepare_listar.jsf`. |
+| **Bean JSF** | `br.gov.caixa.sigct.bean.RelatorioIndicadoresContratoUnficadoBean` | Executa a prévia por contrato (`executarPreviaIndicadores()`) e gera `.xls` individual ou `.zip` com todos os contratos (`gerarRelatorioIndicadores()`). |
+| **Serviço (Interface)** | `br.gov.caixa.sigct.service.RelatorioIndicadoresContratoUnificadoService` | Contrato EJB local para execução da prévia e listagem das 18 consultas. |
+| **Serviço (Core EJB)** | `br.gov.caixa.sigct.service.RelatorioPreviaIndicadoresContratoUnificadoServiceCore` | `executarPreviaIndicadores` (`@Asynchronous`, `REQUIRES_NEW`, timeout 30 min, JDBC via `ConnectionFactory` chamando `gct.gctfn189_processar_indicadores_previa`) e consultas via `Filter` + `container.getFilterNative(...)`. |
+| **Queries XML** | `src/Fontes/sigct/sigct-core/src/main/resources/META-INF/query/relatorio_indicadores_contrato_unificado.xml` | Definição de todas as `<named-native-query>` com filtro opcional `(:nuContrato is null or ...)`. |
+| **Enum de Títulos** | `br.gov.caixa.sigct.enumeration.IndicadorTitulosEnum` | Centraliza os títulos padronizados das colunas de todos os relatórios. |
+| **Base XLSX** | `br.gov.caixa.sigct.relatorios.RelatorioBase` | Estilos (`BLUE`, `LIGHT_ORANGE`, `PALE_BLUE`, `LIGHT_GREEN`, `DECIMAL_2`, `DECIMAL_5`, `PADRAO_RED_BOLD_A_ESQUERDA`, `PADRAO_RED_BOLD_A_DIREITA`) e helper `getEstiloFaixaFns(...)`. |
+| **Orquestrador XLSX** | `br.gov.caixa.sigct.relatorios.RelatorioIndicadoresContratoUnificadoXLSX` | Cria o `HSSFWorkbook` e invoca cada `Indicador*DetalhesXLSX` na ordem oficial das abas. |
 
-Aplicam-se aos scripts [30](sql/30_suporte_V1_historias_pronto_concluido_sem_data_efetiva_registrada.sql), [31](sql/31_suporte_V1_historias_pronto_concluido_sem_data_inicio_registrada.sql), [32](sql/32_suporte_V1_historias_pronto_concluido_sem_pf_registrado.sql), [35](sql/35_backlog_desenvolvimento.sql) e [36](sql/36_solicitacoes_suporte.sql).
+---
 
-| Coluna ou expressão | Label |
-|---|---|
-| `c.no_contrato` | `CONTRATO` |
-| `e.co_equipe` | `EQUIPE` |
-| `tg.no_tipo_grupo` | `GRUPO` |
-| `ai.no_sigla_area` | `AREA` |
-| `com.no_comunidade` | `COMUNIDADE` |
-| `s.co_solicitacao` | `HISTORIA/ITEM DE BACKLOG` |
-| `s.de_tipo_solicitacao` | `TIPO` |
-| `s.de_situacao_solicitacao` | `SITUACAO` |
-| `s.no_solicitacao`, com tratamento e/ou recorte | `DESCRICAO` |
-| `s.dh_inicio_desenvolvimento` | `DT. INICIO` |
-| `s.dh_prevista` | `DT. PREVISTA` |
-| `s.dh_efetiva` | `DT. EFETIVA` |
+## 3. Padrão de Colunas e Formatação
 
-Para `DESCRICAO`, os scripts 30–32 usam `SUBSTR(s.no_solicitacao, 0, 35)`; o 36 usa `SUBSTR(s.no_solicitacao, 0, 50)`; o 35 substitui caracteres de controle por espaços e usa `SUBSTR(..., 1, 50)`.
+### 3.1 Bloco Inicial Padrão (Abas de Indicadores e Detalhes)
+Nas abas `01`–`05`, `07`–`09`, `10`, `30`–`33`, `35` e `99`:
+1. `EQUIPE` (`e.co_equipe`)
+2. `CONTRATO` (`c.co_contrato || ' - ' || c.no_contrato`)
+3. `AREA` (`ai.no_sigla_area`)
+4. `COMUNIDADE` (`com.no_comunidade`)
+5. `GRUPO` (`tg.no_tipo_grupo`)
+6. `FATURA` (`f.de_fatura`)
+7. `DT. INICIO FATURA` (`f.dt_inicio_fatura`)
+8. `DT. FINAL FATURA` (`f.dt_final_fatura`)
+9. `DT. INICIO FNS` (`e.dt_considerar_fns`)
+10. `INDICADOR` (`trim(ti.sg_tipo_indicador) || ' - ' || ti.no_tipo_indicador`) — nas abas de indicadores (`01`–`05`, `07`–`09`).
 
-## Colunas específicas por script
-
-### [01 — Desenvolvimento: IE](sql/01_desenvolvimento_V7_ie.sql)
-
-| Coluna ou expressão | Label |
-|---|---|
-| `SUM(ise.qt_itens_entregues)` | `QT. ITENS COM ENTREGUES` |
-| `SUM(ise.qt_itens_contratados)` | `QT. ITENS CONTRATADOS` |
-| `ise.vr_calculo_indicador` | `VALOR INDICADOR` |
-| `vie.vr_faixa_fns` | `FAIXA FNS` |
-
-### [02 — Desenvolvimento: IP](sql/02_desenvolvimento_V7_ip.sql)
-
-| Coluna ou expressão | Label |
-|---|---|
-| `ti.sg_tipo_indicador || ' - ' || ti.no_tipo_indicador` | `INDICADOR` |
-| `gct.gctfn305_dias_entre_data(f.dt_inicio_fatura, f.dt_final_fatura, 'BR', 'U')` | `QT. DIAS FATURAMENTO` |
-| `COALESCE(ise.nu_tamanho_sprints, 0)` | `QT. PONTOS DE FUNCAO` |
-| `COALESCE(ise.qt_membros, 0)` | `QT. COLABORADORES` |
-| `COALESCE(ise.qt_dias_trabalho, 0)` | `QT. DIAS TRABALHADOS` |
-| `COALESCE(ise.qt_defeitos, 0)` | `QT. DEFEITOS` |
-| `LEAST(COALESCE(ise.qt_dias_trabalho_defeito, 0), COALESCE(ise.qt_dias_trabalho, 0))` | `QT. DIAS TRABALHADOS DEFEITOS` |
-| `COALESCE(ise.qt_dias_trabalho_pf, 0)` | `QT. DIAS TRABALHADOS PF` |
-| Primeira `s1.dh_inicio_desenvolvimento` não nula da equipe, convertida para `date` | `DT. INICIO DESENVOLVIMENTO` |
-| Meses entre `f.dt_final_fatura` e `e.dt_considerar_fns`, mais 4 | `QT. MESES DESENVOLVIMENTO` |
-| `ise.vr_produtividade_esperada`, ou faixa `fv.vr_faixa`, ou zero | `PRODUTIVIDADE ESPERADA` |
-| `ise.vr_calculo_indicador`, com tratamento de dias trabalhados e nulos | `VALOR INDICADOR` |
-| `vie.vr_calculo_indicador`, limitado entre 0,30 e 1,27 | `VALOR INDICADOR AJUSTADO` |
-
-Este script retorna duas colunas chamadas `INDICADOR` (a sigla e a concatenação acima) e duas chamadas `DATA CONSIDERAR FNS` (ambas de `e.dt_considerar_fns`).
-
-### [03 — Desenvolvimento: IQ](sql/03_desenvolvimento_V7_iq.sql)
-
-| Coluna ou expressão | Label |
-|---|---|
-| `COALESCE(rd.qt_itens_entregues_anterior, 0)` | `DEFEITOS CORRIGIDOS PERIODO ANTERIOR` |
-| `COALESCE(rd.qt_itens_contratados_anterior, 0)` | `DEFEITOS ABERTOS PERIODO ANTERIOR` |
-| `COALESCE(rd.qt_itens_entregues, 0)` | `DEFEITOS CORRIGIDOS` |
-| `COALESCE(rd.qt_itens_contratados, 0)` | `DEFEITOS ABERTOS` |
-| `rd.vr_calculo_indicador` | `RAZAO IQRD` |
-| `v43.vr_faixa_fns`, ou 1,00 conforme condições de defeitos | `VALOR IQRD` |
-| Constante `0.60` | `PESO IQRD` |
-| `NULLIF(np.vr_soma_notas, 0)` | `SOMA NOTAS` |
-| `COALESCE(np.qt_itens_entregues, 0)` | `QT. SIGLAS` |
-| `np.vr_calculo_indicador`, se a soma de notas não for nula nem zero | `NOTA MEDIA IQNP` |
-| `v44.vr_faixa_fns`, se a soma de notas não for nula nem zero | `VALOR IQNP` |
-| Constante `0.40` | `PESO IQNP` |
-| `vie.vr_calculo_indicador` | `VALOR INDICADOR GRAVADO` |
-| `vie.vr_faixa_fns` | `FAIXA FNS GRAVADA` |
-| Soma ponderada de `VALOR IQRD` e `VALOR IQNP`, ou o único valor disponível | `VALOR INDICADOR` |
-
-### [04 — Desenvolvimento: IT](sql/04_desenvolvimento_V7_it.sql) e [08 — Suporte: IT](sql/08_suporte_V2_it.sql)
-
-| Coluna | Label |
-|---|---|
-| `ic.dt_inicio_indicador` | `DT. INICIO TRIMESTRE` |
-| `ic.dt_final_indicador` | `DT. FIM TRIMESTRE` |
-| `ic.qt_desligamento_perfis` | `QT. DESLIGAMENTOS (TRIMESTRE)` |
-| `ic.qt_perfil_contratados` | `QT. CONTRATADOS (TRIMESTRE)` |
-| `vie.vr_calculo_indicador` | `VALOR INDICADOR` |
-| `vie.vr_faixa_fns` | `FAIXA FNS` |
-
-### [05 — Desenvolvimento: FNS](sql/05_desenvolvimento_V6_fns.sql)
-
-| Coluna ou expressão | Label |
-|---|---|
-| `vie1.vr_faixa_fns`, indicador 36 | `IE` |
-| `vie1.vr_faixa_fns`, indicador 38 | `IP` |
-| `vie1.vr_faixa_fns`, indicador 39 | `IQ` |
-| `vie1.vr_faixa_fns`, indicador 40 | `IT` |
-| `vie.vr_calculo_indicador` | `FNS APLICADO` |
-
-### [06 — IDE](sql/06_suporte_V1_ide.sql)
-
-| Coluna ou expressão | Label |
-|---|---|
-| `vie1.vr_faixa_fns`, indicador 36 | `IE` |
-| `gi.vr_peso_tipo_indicador`, indicador 36 | `IE (PESO)` |
-| `IE * IE (PESO)` | `IE * PESO` |
-| `vie1.vr_faixa_fns`, indicador 39 | `IQ` |
-| `gi.vr_peso_tipo_indicador`, indicador 39 | `IQ (PESO)` |
-| `IQ * IQ (PESO)` | `IQ * PESO` |
-| `vie1.vr_faixa_fns`, indicador 38 | `IP` |
-| `gi.vr_peso_tipo_indicador`, indicador 38 | `IP (PESO)` |
-| `IP * IP (PESO)` | `IP * PESO` |
-| `vie.vr_faixa_fns` | `VALOR INDICADOR` |
-
-### [07 — Suporte: IE](sql/07_suporte_V2_ie.sql)
-
-| Coluna ou expressão | Label |
-|---|---|
-| `ise.qt_itens_entregues` | `QT. ITENS COM ENTREGUES` |
-| `ise.qt_itens_contratados` | `QT. ITENS CONTRATADOS` |
-| `ise.vr_calculo_indicador`, ou nulo se ambos os quantitativos forem zero | `VALOR INDICADOR` |
-| `vie.vr_faixa_fns`, ou nulo se ambos os quantitativos forem zero | `VALOR INDICADOR AJUSTADO` |
-
-### [09 — Suporte: FNS](sql/09_suporte_V1_fns.sql)
-
-| Coluna ou expressão | Label |
-|---|---|
-| `vie1.vr_faixa_fns`, indicador 37 | `IE` |
-| `vie1.vr_faixa_fns`, indicador 40 | `IT` |
-| `(IE + IT) / 2` | `FNS APLICADO` |
-
-### [30 — Histórias sem data efetiva](sql/30_suporte_V1_historias_pronto_concluido_sem_data_efetiva_registrada.sql) e [31 — Histórias sem data de início](sql/31_suporte_V1_historias_pronto_concluido_sem_data_inicio_registrada.sql)
-
-Retornam apenas as colunas comuns de solicitação.
-
-### [32 — Histórias sem PF](sql/32_suporte_V1_historias_pronto_concluido_sem_pf_registrado.sql)
-
-| Coluna | Label |
-|---|---|
-| `se.nu_tamanho_servico` | `CONTAGEM PF` |
-
-### [33 — Solicitações não contabilizadas no IP](sql/33_solicitacoes_nao_contabilizadas_IP.sql)
-
-| Coluna ou expressão | Label |
-|---|---|
-| `e.co_equipe` | `EQUIPE` |
-| `c.co_contrato` | `CONTRATO` |
-| `f.de_fatura` | `CICLO` |
-| `COALESCE(s.co_solicitacao, se.nu_solicitacao::varchar)` | `HISTORIA/ITEM DE BACKLOG` |
-| `s.de_tipo_solicitacao` | `TIPO SOLICITAÇÃO` |
-| `motivo`: concatenação dos motivos calculados na CTE `det` | `MOTIVO` |
-| `se.nu_tamanho_servico` | `VALOR CONTAGEM` |
-
-### [34 — Dias de atendimento de defeitos](sql/34_quantidade_dias_atendimento_defeitos.sql)
-
-| Coluna ou expressão | Label |
-|---|---|
-| `s.co_solicitacao` | `HISTORIA/ITEM DE BACKLOG` |
-| `ha.de_situacao_solicitacao` | `SITUACAO` |
-| `ha.dh_inicio_desenvolvimento` | `DT. INICIO` |
-| `ha.dh_efetiva` | `DT. EFETIVA` |
-| `ha.dh_apropriacao::date` | `DT. APROPRIACAO` |
-
-### [35 — Backlog de desenvolvimento](sql/35_backlog_desenvolvimento.sql)
-
-Além das colunas comuns de equipe/fatura e de solicitação:
-
-| Coluna | Label |
-|---|---|
-| `cct.co_ciclo_trabalho` | `SPRINT` |
-| `cct.dt_alvo_ciclo_trabalho` | `DT. ALVO SPRINT` |
-| `e.dt_considerar_fns` | `DT. CONSIDERAR FNS` |
-| `se.nu_tamanho_servico` | `CONTAGEM PF` |
-
-### [36 — Solicitações de suporte](sql/36_solicitacoes_suporte.sql)
-
-Além das colunas comuns de solicitação:
-
-| Coluna | Label |
-|---|---|
-| `f.de_fatura` | `FATURA` |
-| `e.dt_considerar_fns` | `DT. CONSIDERAR FNS` |
-| `f.dt_final_fatura` | `DT. INICIO FATURA` |
-| `f.dt_final_fatura` | `DT. FINAL FATURA` |
-
-O script 36 atribui os dois labels de data da fatura à mesma coluna `f.dt_final_fatura`; o mapeamento reproduz o SQL existente.
+### 3.2 Regras Visuais Padronizadas
+- **Título da planilha**: `"PRÉVIA DE INDICADORES"`, data de geração (`DATA_HORA_A_ESQUERDA`) e aviso informativo (`"Apenas informativo. Os valores podem mudar até o dia do efetivo processamento."`).
+- **Largura de colunas**: `EQUIPE` (15 padrão), `CONTRATO` (`* 5`), `COMUNIDADE` (`* 3` ou `* 4`), `INDICADOR` (`* 2`), `TIPO SOLICITACAO` (`* 3`), `SOLICITACAO` (`* 3`), `MOTIVO` (`* 4`).
+- **Formatação numérica**:
+  - `VALOR INDICADOR` / `VALOR CALCULO INDICADOR`: `DECIMAL_5` (`###,###,###,##0.00000`).
+  - Demais valores decimais/percentuais convertidos: `DECIMAL_2` (`###,###,###,##0.00`).
+  - `FAIXA FNS` / `VR. FNS APLICADO` quando `< 1`: `PADRAO_RED_BOLD_A_ESQUERDA` nas abas de indicadores e `PADRAO_RED_BOLD_A_DIREITA` no `Dashboard`.

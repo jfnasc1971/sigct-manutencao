@@ -31,8 +31,23 @@ EXPECTED_9_COLS = [
 
 EXPECTED_10_COLS = EXPECTED_9_COLS + ["INDICADOR"]
 
-# Abas de indicadores (1 linha por EQUIPE)
+# Abas de indicadores / consolidadas (1 linha por EQUIPE)
 INDICADOR_SHEET_CONFIGS = [
+    (
+        "Dashboard",
+        "INDICADOR_CO_UNIFICADO.99_DASHBOARD",
+        [
+            ("VR. IE", "vr_ie"),
+            ("FAIXA FNS IE", "faixa_fns_ie"),
+            ("VR. IP", "vr_ip"),
+            ("VR. IQ", "vr_iq"),
+            ("FAIXA FNS IQ", "faixa_fns_iq"),
+            ("VR. IT", "vr_it"),
+            ("FAIXA FNS IT", "faixa_fns_it"),
+            ("VR. FNS APLICADO", "vr_fns_aplicado"),
+        ],
+        EXPECTED_9_COLS,
+    ),
     (
         "IE(Desenvolvimento)",
         "INDICADOR_CO_UNIFICADO.01_DESENVOLVIMENTO_V7_IE",
@@ -42,6 +57,7 @@ INDICADOR_SHEET_CONFIGS = [
             ("VALOR INDICADOR", "vr_calculo_indicador"),
             ("FAIXA FNS", "vr_faixa_fns"),
         ],
+        EXPECTED_10_COLS,
     ),
     (
         "IP(Desenvolvimento)",
@@ -54,6 +70,7 @@ INDICADOR_SHEET_CONFIGS = [
             ("VALOR INDICADOR", "vr_calculo_indicador"),
             ("VALOR INDICADOR AJUSTADO", "vr_indicador_ajustado"),
         ],
+        EXPECTED_10_COLS,
     ),
     (
         "IQ(Desenvolvimento)",
@@ -67,6 +84,7 @@ INDICADOR_SHEET_CONFIGS = [
             ("IQNP", "vr_iqnp"),
             ("VALOR CALCULO INDICADOR", "vr_calculo_indicador"),
         ],
+        EXPECTED_10_COLS,
     ),
     (
         "IT(Desenvolvimento)",
@@ -77,17 +95,19 @@ INDICADOR_SHEET_CONFIGS = [
             ("VALOR CALCULO INDICADOR", "vr_calculo_indicador"),
             ("FAIXA FNS", "vr_faixa_fns"),
         ],
+        EXPECTED_10_COLS,
     ),
     (
         "FNS(Desenvolvimento)",
         "INDICADOR_CO_UNIFICADO.05_DESENVOLVIMENTO_V6_FNS",
         [
-            ("VR. IE", "vr_ie"),
-            ("VR. IP", "vr_ip"),
-            ("VR. IQ", "vr_iq"),
-            ("VR. IT", "vr_it"),
-            ("VR. FNS APLICADO", "vr_fns_aplicado"),
+            ("IE", "vr_ie"),
+            ("IP", "vr_ip"),
+            ("IQ", "vr_iq"),
+            ("IT", "vr_it"),
+            ("FAIXA FNS", "vr_fns_aplicado"),
         ],
+        EXPECTED_10_COLS,
     ),
     (
         "IE(Suporte)",
@@ -98,6 +118,7 @@ INDICADOR_SHEET_CONFIGS = [
             ("VALOR INDICADOR", "vr_calculo_indicador"),
             ("FAIXA FNS", "vr_faixa_fns"),
         ],
+        EXPECTED_10_COLS,
     ),
     (
         "IT(Suporte)",
@@ -108,64 +129,77 @@ INDICADOR_SHEET_CONFIGS = [
             ("VALOR CALCULO INDICADOR", "vr_calculo_indicador"),
             ("FAIXA FNS", "vr_faixa_fns"),
         ],
+        EXPECTED_10_COLS,
     ),
     (
         "FNS(Suporte)",
         "INDICADOR_CO_UNIFICADO.09_SUPORTE_V1_FNS",
         [
-            ("VR. IE", "vr_indicador_ie"),
-            ("VR. IT", "vr_indicador_it"),
-            ("VR. FNS APLICADO", "vr_fns_aplicado"),
+            ("IE", "vr_indicador_ie"),
+            ("IT", "vr_indicador_it"),
+            ("FAIXA FNS", "vr_fns_aplicado"),
         ],
+        EXPECTED_10_COLS,
     ),
 ]
 
-# Abas de detalhamento/auxiliares (múltiplas linhas por EQUIPE)
+# Abas de detalhamento/auxiliares (múltiplas linhas)
 DETAIL_SHEET_CONFIGS = [
     (
         "Backlog (Desenvolvimento)",
         "INDICADOR_CO_UNIFICADO.35_BACKLOG_DESENVOLVIMENTO",
         EXPECTED_9_COLS + [
-            "COD. CICLO TRABALHO", "DT. ALVO CICLO", "DT. FINAL CICLO", "COD. SOLICITACAO",
+            "COD. CICLO TRABALHO", "DT. ALVO CICLO", "DT. FINAL CICLO", "SOLICITACAO",
             "COMPOE FNS", "RUBRICA", "SERVICENOW", "SOLICITACAO", "SISTEMA",
-            "TIPO SOLICITACAO", "SITUACAO", "DT. PREVISTA", "DT. INICIO DESENVOLVIMENTO",
+            "TIPO SOLICITACAO", "SITUACAO", "DT. PREVISTA", "DT. INICIO DES.",
             "DT. EFETIVA", "DT. RESOLUCAO",
         ],
+        True,
+    ),
+    (
+        "Situações Solicitação",
+        "INDICADOR_CO_UNIFICADO.11_SITUACOES_SOLICITACAO",
+        ["CONTRATO", "GRUPO", "INDICADOR", "AGRUPADOR", "SITUACAO"],
+        False,
     ),
     (
         "Backlog (Suporte)",
         "INDICADOR_CO_UNIFICADO.10_BACKLOG_SUPORTE",
         EXPECTED_9_COLS + [
-            "COD. SOLICITACAO", "COMPOE FNS", "RUBRICA", "SERVICENOW", "SOLICITACAO",
+            "SOLICITACAO", "COMPOE FNS", "RUBRICA", "SERVICENOW", "SOLICITACAO",
             "SISTEMA", "TIPO SOLICITACAO", "SITUACAO", "DT. PREVISTA",
-            "DT. INICIO DESENVOLVIMENTO", "DT. EFETIVA", "DT. RESOLUCAO",
+            "DT. INICIO DES.", "DT. EFETIVA", "DT. RESOLUCAO",
         ],
+        True,
     ),
     (
         "Sem data efetiva",
         "INDICADOR_CO_UNIFICADO.30_SUPORTE_V1_HISTORIAS_PRONTO_CONCLUIDO_SEM_DATA_EFETIVA_REGISTRADA",
         EXPECTED_9_COLS + [
-            "COD. SOLICITACAO", "TIPO SOLICITACAO", "SITUACAO", "SOLICITACAO",
-            "COD. CICLO TRABALHO", "DT. ALVO CICLO", "DT. INICIO DESENVOLVIMENTO",
+            "SOLICITACAO", "TIPO SOLICITACAO", "SITUACAO", "SOLICITACAO",
+            "COD. CICLO TRABALHO", "DT. ALVO CICLO", "DT. INICIO DES.",
             "DT. PREVISTA", "DT. EFETIVA",
         ],
+        True,
     ),
     (
         "Sem data início",
         "INDICADOR_CO_UNIFICADO.31_SUPORTE_V1_HISTORIAS_PRONTO_CONCLUIDO_SEM_DATA_INICIO_REGISTRADA",
         EXPECTED_9_COLS + [
-            "COD. SOLICITACAO", "TIPO SOLICITACAO", "SITUACAO", "SOLICITACAO",
-            "DT. INICIO DESENVOLVIMENTO", "DT. PREVISTA", "DT. EFETIVA",
+            "SOLICITACAO", "TIPO SOLICITACAO", "SITUACAO", "SOLICITACAO",
+            "DT. INICIO DES.", "DT. PREVISTA", "DT. EFETIVA",
         ],
+        True,
     ),
     (
         "Concluídos sem Contagem",
         "INDICADOR_CO_UNIFICADO.32_SUPORTE_V1_HISTORIAS_PRONTO_CONCLUIDO_SEM_PF_REGISTRADO",
         EXPECTED_9_COLS + [
-            "COD. SOLICITACAO", "TIPO SOLICITACAO", "SITUACAO", "SOLICITACAO",
-            "COD. CICLO TRABALHO", "DT. INICIO DESENVOLVIMENTO", "DT. PREVISTA",
+            "SOLICITACAO", "TIPO SOLICITACAO", "SITUACAO", "SOLICITACAO",
+            "COD. CICLO TRABALHO", "DT. INICIO DES.", "DT. PREVISTA",
             "DT. EFETIVA", "TAMANHO SERVICO",
         ],
+        True,
     ),
     (
         "Sem Contagem",
@@ -173,6 +207,7 @@ DETAIL_SHEET_CONFIGS = [
         EXPECTED_9_COLS + [
             "SOLICITACAO", "TIPO SOLICITACAO", "TAMANHO SERVICO", "MOTIVO",
         ],
+        True,
     ),
     (
         "Vigência Membros",
@@ -181,6 +216,7 @@ DETAIL_SHEET_CONFIGS = [
             "EQUIPE", "GRUPO", "AREA", "COMUNIDADE", "PERFIL",
             "MATRICULA", "MEMBRO", "DT. INICIO MEMBRO", "DT. FIM MEMBRO", "TURNOVER",
         ],
+        True,
     ),
     (
         "Ausências Registradas",
@@ -189,6 +225,7 @@ DETAIL_SHEET_CONFIGS = [
             "EQUIPE", "GRUPO", "AREA", "COMUNIDADE", "FATURA",
             "DT. FINAL FATURA", "PERFIL", "QT. DIA AUSENCIA", "JUSTIFICATIVA",
         ],
+        True,
     ),
 ]
 
@@ -266,12 +303,17 @@ def parse_workbook(wb) -> dict:
     result = {}
     for name in wb.sheet_names():
         sh = wb.sheet_by_name(name)
-        title = str(sh.cell_value(0, 0)).strip() if sh.nrows > 0 else ""
-        info = str(sh.cell_value(2, 0)).strip() if sh.nrows > 2 else ""
-
+        title = ""
+        info = ""
         header_row = None
+
         for r in range(min(sh.nrows, 10)):
-            if str(sh.cell_value(r, 0)).strip() == "EQUIPE":
+            c0 = str(sh.cell_value(r, 0)).strip()
+            if c0 == "PRÉVIA DE INDICADORES" and not title:
+                title = c0
+            elif c0.startswith("Apenas informativo.") and not info:
+                info = c0
+            elif c0 in ("EQUIPE", "CONTRATO") and header_row is None:
                 header_row = r
                 break
 
@@ -326,8 +368,8 @@ def validate_workbook(label: str, wb, queries: dict, env: dict, nu_contrato_arg:
 
     ok = True
 
-    # 1. Abas de indicadores (1 linha por equipe)
-    for sheet_name, query_name, col_checks in INDICADOR_SHEET_CONFIGS:
+    # 1. Abas de indicadores / consolidadas (1 linha por equipe)
+    for sheet_name, query_name, col_checks, expected_prefix in INDICADOR_SHEET_CONFIGS:
         if sheet_name not in sheets:
             print(f"  [FALHA] Aba ausente: {sheet_name}")
             ok = False
@@ -340,15 +382,16 @@ def validate_workbook(label: str, wb, queries: dict, env: dict, nu_contrato_arg:
             errors.append(f"Título inválido: {sdata['title']!r}")
         if not sdata["info"].startswith("Apenas informativo."):
             errors.append(f"Aviso informativo ausente/inválido: {sdata['info']!r}")
-        if sdata["headers"][:10] != EXPECTED_10_COLS:
-            errors.append(f"10 primeiras colunas divergem: {sdata['headers'][:10]}")
+        if sdata["headers"][:len(expected_prefix)] != expected_prefix:
+            errors.append(f"Colunas iniciais divergem: {sdata['headers'][:len(expected_prefix)]}")
 
         xls_rows = {}
         for rec in sdata["rows"]:
             eq = str(rec.get("EQUIPE", "")).strip()
-            ind = str(rec.get("INDICADOR", ""))
-            if "  " in ind or ind != ind.strip():
-                errors.append(f"Espaços extras em INDICADOR ({eq}): {ind!r}")
+            if "INDICADOR" in rec:
+                ind = str(rec.get("INDICADOR", ""))
+                if "  " in ind or ind != ind.strip():
+                    errors.append(f"Espaços extras em INDICADOR ({eq}): {ind!r}")
             if eq:
                 xls_rows[eq] = rec
 
@@ -381,8 +424,8 @@ def validate_workbook(label: str, wb, queries: dict, env: dict, nu_contrato_arg:
         else:
             print(f"  [OK]    {sheet_name} ({len(xls_rows)} linhas, 0 divergências)")
 
-    # 2. Abas auxiliares / backlog (múltiplas linhas por equipe)
-    for sheet_name, query_name, expected_headers in DETAIL_SHEET_CONFIGS:
+    # 2. Abas auxiliares / backlog (múltiplas linhas)
+    for sheet_name, query_name, expected_headers, check_equipes in DETAIL_SHEET_CONFIGS:
         if sheet_name not in sheets:
             print(f"  [FALHA] Aba ausente: {sheet_name}")
             ok = False
@@ -405,12 +448,13 @@ def validate_workbook(label: str, wb, queries: dict, env: dict, nu_contrato_arg:
         if len(xls_list) != len(db_list):
             errors.append(f"Quantidade de linhas diverge: XLS={len(xls_list)} != BD={len(db_list)}")
 
-        xls_eqs = {str(r.get("EQUIPE", "")).strip() for r in xls_list if str(r.get("EQUIPE", "")).strip()}
-        db_eqs = {str(r.get("co_equipe", "")).strip() for r in db_list if str(r.get("co_equipe", "")).strip()}
-        if xls_eqs != db_eqs:
-            errors.append(
-                f"Equipes divergem (só XLS={sorted(xls_eqs - db_eqs)[:3]}, só BD={sorted(db_eqs - xls_eqs)[:3]})"
-            )
+        if check_equipes:
+            xls_eqs = {str(r.get("EQUIPE", "")).strip() for r in xls_list if str(r.get("EQUIPE", "")).strip()}
+            db_eqs = {str(r.get("co_equipe", "")).strip() for r in db_list if str(r.get("co_equipe", "")).strip()}
+            if xls_eqs != db_eqs:
+                errors.append(
+                    f"Equipes divergem (só XLS={sorted(xls_eqs - db_eqs)[:3]}, só BD={sorted(db_eqs - xls_eqs)[:3]})"
+                )
 
         if errors:
             ok = False

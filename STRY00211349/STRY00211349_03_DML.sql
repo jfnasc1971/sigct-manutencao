@@ -26,7 +26,7 @@ select
 from 
   cte 
 order by 
-  nu_contrato;.
+  nu_contrato;
 
 --
 -- FIM

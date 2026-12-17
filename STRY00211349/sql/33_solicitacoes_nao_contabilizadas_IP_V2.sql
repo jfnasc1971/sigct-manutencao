@@ -40,8 +40,14 @@ det as (
 	select
 		p.co_equipe,
 		p.co_contrato,
+		c.no_contrato,
+		ai.no_sigla_area,
+		com.no_comunidade,
+		tg.no_tipo_grupo,
 		p.de_fatura,
+		p.dt_inicio_fatura,
 		p.dt_final_fatura,
+		e.dt_considerar_fns,
 		coalesce(s.co_solicitacao, se.nu_solicitacao :: varchar) co_sol,
 		s.de_tipo_solicitacao,
 		se.nu_tamanho_servico,
@@ -69,20 +75,24 @@ det as (
 			end,
 			case
 				when s.nu_solicitacao is not null
-				and s.dh_efetiva is null then 'Sem data efetiva (dh_efetiva nula)'
+				and s.dh_efetiva is null then 'Sem data efetiva'
 			end,
 			case
 				when s.nu_solicitacao is not null
-				and se1.nu_situacao_atendimento is null then 'Situação ' || coalesce(s.de_situacao_solicitacao, '?') || ' (' || s.nu_situacao_solicitacao || ') não configurada em gcttb191 para o IP'
+				and se1.nu_situacao_atendimento is null then 'Situação ' || coalesce(s.de_situacao_solicitacao, '?') || ' (' || s.nu_situacao_solicitacao || ') não configurada IP'
 			end,
 			case
-				when coalesce(se.nu_tamanho_servico, 0) = 0 then 'Tamanho de serviço zerado/nulo (0 PF)'
+				when coalesce(se.nu_tamanho_servico, 0) = 0 then 'Tamanho de serviço (0 PF)'
 			end
 		) motivo
 	from
 		per p
+		inner join gct.gcttb087_equipe e on e.nu_equipe = p.nu_equipe
+		inner join gct.gcttb001_area_interna ai on ai.nu_area_interna = e.nu_area_interna
+		inner join gct.gcttb010_contrato c on c.nu_contrato = e.nu_contrato
+		inner join gct.gcttb032_tipo_grupo tg on tg.nu_tipo_grupo = e.nu_tipo_grupo
+		inner join gct.gcttb405_comunidade com on com.nu_comunidade = ai.nu_comunidade
 		inner join gct.gcttb086_solicitacao_equipe se on se.nu_equipe = p.nu_equipe
-		inner join gct.gcttb087_equipe e on e.nu_equipe = se.nu_equipe
 		inner join gct.gcttb088_ciclo_trabalho cct on (
 			cct.nu_equipe = se.nu_equipe
 			and cct.nu_ciclo_trabalho = se.nu_ciclo_trabalho
@@ -115,17 +125,21 @@ select
 	row_number() over() as id,
 	co_equipe,
 	co_contrato,
+	no_contrato,
+	no_sigla_area,
+	no_comunidade,
+	no_tipo_grupo,
 	de_fatura,
+	dt_inicio_fatura,
+	dt_final_fatura,
+	dt_considerar_fns,
 	co_sol,
 	de_tipo_solicitacao,
-	motivo,
-	nu_tamanho_servico
+	nu_tamanho_servico,
+	motivo
 from
 	det
 where
 	motivo <> ''
 order by
-	id,
-	dt_final_fatura,
-	co_equipe,
-	co_sol;
+	id;

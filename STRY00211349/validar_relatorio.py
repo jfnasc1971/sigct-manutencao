@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida relatórios XLSX/XLS de Prévia de Indicadores (Contrato Unificado) contra o banco."""
+"""Valida relatórios XLS (ou ZIP com XLS) de Prévia de Indicadores (Contrato Unificado) contra o banco."""
 
 import argparse
 import glob
@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 import xlrd
@@ -16,7 +17,7 @@ BASE_DIR = Path(__file__).resolve().parent
 XML_PATH = BASE_DIR / "src/Fontes/sigct/sigct-core/src/main/resources/META-INF/query/relatorio_indicadores_contrato_unificado.xml"
 ENV_PATH = Path("/projetos/caixa/sigct/bin/.env")
 
-EXPECTED_10_COLS = [
+EXPECTED_9_COLS = [
     "EQUIPE",
     "CONTRATO",
     "AREA",
@@ -26,10 +27,12 @@ EXPECTED_10_COLS = [
     "DT. INICIO FATURA",
     "DT. FINAL FATURA",
     "DT. INICIO FNS",
-    "INDICADOR",
 ]
 
-SHEET_CONFIGS = [
+EXPECTED_10_COLS = EXPECTED_9_COLS + ["INDICADOR"]
+
+# Abas de indicadores (1 linha por EQUIPE)
+INDICADOR_SHEET_CONFIGS = [
     (
         "IE(Desenvolvimento)",
         "INDICADOR_CO_UNIFICADO.01_DESENVOLVIMENTO_V7_IE",
@@ -117,6 +120,78 @@ SHEET_CONFIGS = [
     ),
 ]
 
+# Abas de detalhamento/auxiliares (múltiplas linhas por EQUIPE)
+DETAIL_SHEET_CONFIGS = [
+    (
+        "Backlog (Desenvolvimento)",
+        "INDICADOR_CO_UNIFICADO.35_BACKLOG_DESENVOLVIMENTO",
+        EXPECTED_9_COLS + [
+            "COD. CICLO TRABALHO", "DT. ALVO CICLO", "DT. FINAL CICLO", "COD. SOLICITACAO",
+            "COMPOE FNS", "RUBRICA", "SERVICENOW", "SOLICITACAO", "SISTEMA",
+            "TIPO SOLICITACAO", "SITUACAO", "DT. PREVISTA", "DT. INICIO DESENVOLVIMENTO",
+            "DT. EFETIVA", "DT. RESOLUCAO",
+        ],
+    ),
+    (
+        "Backlog (Suporte)",
+        "INDICADOR_CO_UNIFICADO.10_BACKLOG_SUPORTE",
+        EXPECTED_9_COLS + [
+            "COD. SOLICITACAO", "COMPOE FNS", "RUBRICA", "SERVICENOW", "SOLICITACAO",
+            "SISTEMA", "TIPO SOLICITACAO", "SITUACAO", "DT. PREVISTA",
+            "DT. INICIO DESENVOLVIMENTO", "DT. EFETIVA", "DT. RESOLUCAO",
+        ],
+    ),
+    (
+        "Sem data efetiva",
+        "INDICADOR_CO_UNIFICADO.30_SUPORTE_V1_HISTORIAS_PRONTO_CONCLUIDO_SEM_DATA_EFETIVA_REGISTRADA",
+        EXPECTED_9_COLS + [
+            "COD. SOLICITACAO", "TIPO SOLICITACAO", "SITUACAO", "SOLICITACAO",
+            "COD. CICLO TRABALHO", "DT. ALVO CICLO", "DT. INICIO DESENVOLVIMENTO",
+            "DT. PREVISTA", "DT. EFETIVA",
+        ],
+    ),
+    (
+        "Sem data início",
+        "INDICADOR_CO_UNIFICADO.31_SUPORTE_V1_HISTORIAS_PRONTO_CONCLUIDO_SEM_DATA_INICIO_REGISTRADA",
+        EXPECTED_9_COLS + [
+            "COD. SOLICITACAO", "TIPO SOLICITACAO", "SITUACAO", "SOLICITACAO",
+            "DT. INICIO DESENVOLVIMENTO", "DT. PREVISTA", "DT. EFETIVA",
+        ],
+    ),
+    (
+        "Concluídos sem Contagem",
+        "INDICADOR_CO_UNIFICADO.32_SUPORTE_V1_HISTORIAS_PRONTO_CONCLUIDO_SEM_PF_REGISTRADO",
+        EXPECTED_9_COLS + [
+            "COD. SOLICITACAO", "TIPO SOLICITACAO", "SITUACAO", "SOLICITACAO",
+            "COD. CICLO TRABALHO", "DT. INICIO DESENVOLVIMENTO", "DT. PREVISTA",
+            "DT. EFETIVA", "TAMANHO SERVICO",
+        ],
+    ),
+    (
+        "Sem Contagem",
+        "INDICADOR_CO_UNIFICADO.33_SOLICITACOES_NAO_CONTABILIZADAS_IP",
+        EXPECTED_9_COLS + [
+            "SOLICITACAO", "TIPO SOLICITACAO", "TAMANHO SERVICO", "MOTIVO",
+        ],
+    ),
+    (
+        "Vigência Membros",
+        "INDICADOR_CO_UNIFICADO.37_VIGENCIA_MEMBROS",
+        [
+            "EQUIPE", "GRUPO", "AREA", "COMUNIDADE", "PERFIL",
+            "MATRICULA", "MEMBRO", "DT. INICIO MEMBRO", "DT. FIM MEMBRO", "TURNOVER",
+        ],
+    ),
+    (
+        "Ausências Registradas",
+        "INDICADOR_CO_UNIFICADO.38_AUSENCIAS",
+        [
+            "EQUIPE", "GRUPO", "AREA", "COMUNIDADE", "FATURA",
+            "DT. FINAL FATURA", "PERFIL", "QT. DIA AUSENCIA", "JUSTIFICATIVA",
+        ],
+    ),
+]
+
 
 def load_env(env_path: Path) -> dict:
     env = os.environ.copy()
@@ -156,7 +231,6 @@ def run_query(sql: str, env: dict) -> list:
     lines = [ln for ln in proc.stdout.splitlines() if ln.strip()]
     if len(lines) < 2:
         return []
-    # Remove footer "(N rows)"
     if re.match(r"^\(\d+ rows?\)$", lines[-1].strip()):
         lines = lines[:-1]
     if len(lines) < 2:
@@ -188,29 +262,40 @@ def fnum(val) -> float:
     return float(val)
 
 
-def load_xls_sheets(xls_path: Path) -> dict:
-    wb = xlrd.open_workbook(str(xls_path))
+def parse_workbook(wb) -> dict:
     result = {}
     for name in wb.sheet_names():
         sh = wb.sheet_by_name(name)
-        title = str(sh.cell_value(1, 0)).strip() if sh.nrows > 1 else ""
-        info = str(sh.cell_value(3, 0)).strip() if sh.nrows > 3 else ""
-        headers = [sh.cell_value(5, c) for c in range(sh.ncols)] if sh.nrows > 5 else []
-        rows = {}
-        for r in range(6, sh.nrows):
-            vals = [sh.cell_value(r, c) for c in range(sh.ncols)]
-            if any(str(v).strip() for v in vals):
-                rec = dict(zip(headers, vals))
-                eq = str(rec.get("EQUIPE", "")).strip()
-                if eq:
-                    rows[eq] = rec
+        title = str(sh.cell_value(0, 0)).strip() if sh.nrows > 0 else ""
+        info = str(sh.cell_value(2, 0)).strip() if sh.nrows > 2 else ""
+
+        header_row = None
+        for r in range(min(sh.nrows, 10)):
+            if str(sh.cell_value(r, 0)).strip() == "EQUIPE":
+                header_row = r
+                break
+
+        headers = []
+        rows = []
+        if header_row is not None:
+            headers = [str(sh.cell_value(header_row, c)).strip() for c in range(sh.ncols)]
+            while headers and headers[-1] == "":
+                headers.pop()
+            for r in range(header_row + 1, sh.nrows):
+                vals = [sh.cell_value(r, c) for c in range(len(headers))]
+                first = str(vals[0]).strip() if vals else ""
+                if first == "Nenhum registro encontrado":
+                    continue
+                if any(str(v).strip() for v in vals):
+                    rows.append(dict(zip(headers, vals)))
+
         result[name] = {"title": title, "info": info, "headers": headers, "rows": rows}
     return result
 
 
-def detect_nu_contrato(sheets: dict, env: dict) -> int:
+def detect_nu_contrato(sheets: dict, env: dict, label: str = "") -> int:
     for sdata in sheets.values():
-        for rec in sdata["rows"].values():
+        for rec in sdata["rows"]:
             contrato_str = str(rec.get("CONTRATO", "")).strip()
             if " - " in contrato_str:
                 co_contrato = contrato_str.split(" - ", 1)[0].strip()
@@ -220,18 +305,29 @@ def detect_nu_contrato(sheets: dict, env: dict) -> int:
                 )
                 if rows:
                     return int(rows[0]["nu_contrato"])
+    m = re.search(r"INDICADORES_(\d+_\d+)_", label)
+    if m:
+        co_contrato = m.group(1).replace("_", "/")
+        rows = run_query(
+            f"select nu_contrato from gct.gcttb010_contrato where co_contrato = '{co_contrato}' limit 1;",
+            env,
+        )
+        if rows:
+            return int(rows[0]["nu_contrato"])
     raise ValueError("Não foi possível identificar nu_contrato a partir da planilha.")
 
 
-def validate_file(xls_path: Path, queries: dict, env: dict, nu_contrato_arg: int = None) -> bool:
+def validate_workbook(label: str, wb, queries: dict, env: dict, nu_contrato_arg: int = None) -> bool:
     print(f"\n============================================================")
-    print(f"Arquivo: {xls_path}")
-    sheets = load_xls_sheets(xls_path)
-    nu_contrato = nu_contrato_arg or detect_nu_contrato(sheets, env)
+    print(f"Arquivo: {label}")
+    sheets = parse_workbook(wb)
+    nu_contrato = nu_contrato_arg or detect_nu_contrato(sheets, env, label)
     print(f"Contrato (nu_contrato): {nu_contrato}")
 
     ok = True
-    for sheet_name, query_name, col_checks in SHEET_CONFIGS:
+
+    # 1. Abas de indicadores (1 linha por equipe)
+    for sheet_name, query_name, col_checks in INDICADOR_SHEET_CONFIGS:
         if sheet_name not in sheets:
             print(f"  [FALHA] Aba ausente: {sheet_name}")
             ok = False
@@ -247,14 +343,17 @@ def validate_file(xls_path: Path, queries: dict, env: dict, nu_contrato_arg: int
         if sdata["headers"][:10] != EXPECTED_10_COLS:
             errors.append(f"10 primeiras colunas divergem: {sdata['headers'][:10]}")
 
-        for eq, rec in sdata["rows"].items():
+        xls_rows = {}
+        for rec in sdata["rows"]:
+            eq = str(rec.get("EQUIPE", "")).strip()
             ind = str(rec.get("INDICADOR", ""))
             if "  " in ind or ind != ind.strip():
                 errors.append(f"Espaços extras em INDICADOR ({eq}): {ind!r}")
+            if eq:
+                xls_rows[eq] = rec
 
         sql = queries[query_name].replace(":nuContrato", str(nu_contrato))
         db_rows = {str(r["co_equipe"]).strip(): r for r in run_query(sql, env)}
-        xls_rows = sdata["rows"]
 
         if set(xls_rows) != set(db_rows):
             missing_db = sorted(set(xls_rows) - set(db_rows))
@@ -282,12 +381,68 @@ def validate_file(xls_path: Path, queries: dict, env: dict, nu_contrato_arg: int
         else:
             print(f"  [OK]    {sheet_name} ({len(xls_rows)} linhas, 0 divergências)")
 
+    # 2. Abas auxiliares / backlog (múltiplas linhas por equipe)
+    for sheet_name, query_name, expected_headers in DETAIL_SHEET_CONFIGS:
+        if sheet_name not in sheets:
+            print(f"  [FALHA] Aba ausente: {sheet_name}")
+            ok = False
+            continue
+
+        sdata = sheets[sheet_name]
+        errors = []
+
+        if sdata["title"] != "PRÉVIA DE INDICADORES":
+            errors.append(f"Título inválido: {sdata['title']!r}")
+        if not sdata["info"].startswith("Apenas informativo."):
+            errors.append(f"Aviso informativo ausente/inválido: {sdata['info']!r}")
+        if sdata["headers"] != expected_headers:
+            errors.append(f"Cabeçalhos divergem: XLS={sdata['headers']} != ESPERADO={expected_headers}")
+
+        sql = queries[query_name].replace(":nuContrato", str(nu_contrato))
+        db_list = run_query(sql, env)
+        xls_list = sdata["rows"]
+
+        if len(xls_list) != len(db_list):
+            errors.append(f"Quantidade de linhas diverge: XLS={len(xls_list)} != BD={len(db_list)}")
+
+        xls_eqs = {str(r.get("EQUIPE", "")).strip() for r in xls_list if str(r.get("EQUIPE", "")).strip()}
+        db_eqs = {str(r.get("co_equipe", "")).strip() for r in db_list if str(r.get("co_equipe", "")).strip()}
+        if xls_eqs != db_eqs:
+            errors.append(
+                f"Equipes divergem (só XLS={sorted(xls_eqs - db_eqs)[:3]}, só BD={sorted(db_eqs - xls_eqs)[:3]})"
+            )
+
+        if errors:
+            ok = False
+            print(f"  [FALHA] {sheet_name} ({len(xls_list)} linhas): {len(errors)} erro(s)")
+            for err in errors[:5]:
+                print(f"          - {err}")
+        else:
+            print(f"  [OK]    {sheet_name} ({len(xls_list)} linhas, 0 divergências)")
+
     return ok
 
 
+def validate_path(path: Path, queries: dict, env: dict, nu_contrato_arg: int = None) -> bool:
+    if path.suffix.lower() == ".zip":
+        all_ok = True
+        with zipfile.ZipFile(path, "r") as zf:
+            xls_names = sorted(n for n in zf.namelist() if n.lower().endswith(".xls"))
+            if not xls_names:
+                print(f"Nenhum .xls encontrado dentro de {path}", file=sys.stderr)
+                return False
+            for name in xls_names:
+                wb = xlrd.open_workbook(file_contents=zf.read(name))
+                if not validate_workbook(f"{path.name}!{name}", wb, queries, env, nu_contrato_arg):
+                    all_ok = False
+        return all_ok
+    wb = xlrd.open_workbook(str(path))
+    return validate_workbook(str(path), wb, queries, env, nu_contrato_arg)
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Valida relatórios XLS de prévia de indicadores contra o banco.")
-    parser.add_argument("arquivos", nargs="*", help="Arquivos .xls para validar (padrão: docs/*.xls)")
+    parser = argparse.ArgumentParser(description="Valida relatórios XLS/ZIP de prévia de indicadores contra o banco.")
+    parser.add_argument("arquivos", nargs="*", help="Arquivos .xls ou .zip para validar (padrão: docs/*.xls)")
     parser.add_argument("--contrato", type=int, default=None, help="nu_contrato explícito (opcional)")
     args = parser.parse_args()
 
@@ -300,7 +455,7 @@ def main() -> int:
         files = sorted((BASE_DIR / "docs").glob("*.xls"))
 
     if not files:
-        print("Nenhum arquivo .xls encontrado para validar.", file=sys.stderr)
+        print("Nenhum arquivo .xls/.zip encontrado para validar.", file=sys.stderr)
         return 1
 
     env = load_env(ENV_PATH)
@@ -308,7 +463,7 @@ def main() -> int:
 
     all_ok = True
     for f in files:
-        if not validate_file(f, queries, env, args.contrato):
+        if not validate_path(f, queries, env, args.contrato):
             all_ok = False
 
     print("\n============================================================")

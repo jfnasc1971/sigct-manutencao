@@ -9,7 +9,10 @@ begin;
 -- -----------------------------------------------------------------------------
 -- Limpeza prévia (ordem dependente -> independente)
 -- -----------------------------------------------------------------------------
+DROP INDEX IF EXISTS gct.ix_gcttb330_1;
+DROP INDEX IF EXISTS gct.ix_gcttb330_2;
 DROP INDEX IF EXISTS gct.ix_gcttb331_1;
+DROP INDEX IF EXISTS gct.ix_gcttb331_2;
 DROP TABLE IF EXISTS gct.gcttb331_insumos_indcdr_eqpe_previa;
 DROP TABLE IF EXISTS gct.gcttb330_valor_indcdr_eqpe_previa;
 DROP SEQUENCE IF EXISTS gct.gctsq331_nu_insumo_indicador;
@@ -169,7 +172,10 @@ COMMENT ON COLUMN gct.gcttb331_insumos_indcdr_eqpe_previa.dh_geracao_indicador_e
 -- -----------------------------------------------------------------------------
 -- Índices
 -- -----------------------------------------------------------------------------
+CREATE INDEX ix_gcttb330_1 ON gct.gcttb330_valor_indcdr_eqpe_previa USING btree (nu_equipe, nu_fatura, nu_tipo_indicador, nu_tipo_grupo, nu_contrato);
+CREATE INDEX ix_gcttb330_2 ON gct.gcttb330_valor_indcdr_eqpe_previa USING btree (nu_contrato, nu_fatura);
 CREATE INDEX ix_gcttb331_1 ON gct.gcttb331_insumos_indcdr_eqpe_previa USING btree (nu_fatura, nu_equipe, nu_tipo_grupo, nu_contrato);
+CREATE INDEX ix_gcttb331_2 ON gct.gcttb331_insumos_indcdr_eqpe_previa USING btree (nu_equipe, nu_fatura, nu_tipo_indicador, nu_ciclo_trabalho);
 
 -- =============================================================================
 -- FIM

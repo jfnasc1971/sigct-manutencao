@@ -21,6 +21,8 @@
   s.no_sigla_sistema,
   s.de_tipo_solicitacao,
   s.de_situacao_solicitacao,
+  se.nu_tamanho_servico,
+  case when s.ic_bef = 'S' then 'Sim' else 'Não' end ic_capex,
   s.dh_prevista,
   s.dh_inicio_desenvolvimento,
   s.dh_efetiva,
